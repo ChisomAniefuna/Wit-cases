@@ -1,0 +1,19 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /waitlist/{id} {
+      allow create: if request.resource.data.keys().hasOnly(['email', 'feature', 'createdAt', 'source'])
+        && request.resource.data.keys().hasAll(['email', 'feature', 'createdAt', 'source'])
+        && request.resource.data.email is string
+        && request.resource.data.email.size() < 254
+        && request.resource.data.feature in ['live_witness', 'room_scan']
+        && request.resource.data.source is string
+        && request.resource.data.source.size() <= 64
+        && request.resource.data.createdAt == request.time;
+      allow read, update, delete: if false;
+    }
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
