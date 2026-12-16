@@ -1,0 +1,45 @@
+export type ItemId = string; // unique within a case, e.g. "call-07"
+export type Unlock = { afterPuzzle?: string; afterChatNode?: string };
+
+export interface Person { id: ItemId; name: string; relation: string; bio: string; avatar: string; favourite?: boolean; unlock?: Unlock }
+export interface Message { id: ItemId; from: string; text: string; at: string; unlock?: Unlock } // at = ISO datetime
+export interface Thread { id: ItemId; personId: string; messages: Message[] }
+export interface Photo { id: ItemId; src: string; caption: string; at: string; place: string; unlock?: Unlock }
+export interface Call { id: ItemId; personId: string; direction: 'in' | 'out' | 'missed'; at: string; durationSec: number; unlock?: Unlock }
+export interface Txn { id: ItemId; counterparty: string; amount: number; at: string; note?: string; unlock?: Unlock } // negative = money out
+export interface Mail { id: ItemId; from: string; to: string; subject: string; body: string; at: string; folder: 'inbox' | 'sent' | 'archive'; unlock?: Unlock }
+export interface CalEvent { id: ItemId; title: string; start: string; end: string; place?: string; unlock?: Unlock }
+
+export interface ChatNode {
+  id: string;
+  from: 'witness' | 'player';
+  text: string;
+  statementId?: string; // marks a witness claim a lie puzzle can target
+  choices?: { label: string; next: string }[]; // player reply buttons; absent = auto-continue via `next`
+  next?: string;
+  end?: boolean; // last node of the opening chat
+}
+export interface ChatScript { start: string; nodes: ChatNode[]; afterCaught: { puzzleId: string; nodeId: string }[] }
+
+export interface Puzzle {
+  id: string;
+  prompt: string;
+  kind: 'question' | 'lie';
+  options?: { id: string; text: string }[]; // required when answerMode = 'options' and kind = 'question'
+  answer: string; // option id, ItemId (tap mode) or statementId (lie)
+  acceptedProof: ItemId[]; // at least one
+  unlock?: Unlock;
+}
+
+export interface CaseFile {
+  id: string; number: 1 | 2 | 3 | 4 | 5; title: string; hook: string; releaseDate: string; // YYYY-MM-DD
+  setting: { country: string; locale: string; currency: string };
+  answerMode: 'options' | 'tap';
+  witness: { personId: string; role: 'guilty' | 'protecting' | 'hiding' | 'honest' };
+  victim: { name: string; phoneOwnerLabel: string };
+  people: Person[];
+  chat: ChatScript;
+  phone: { threads: Thread[]; photos: Photo[]; calls: Call[]; bank: { bankName: string; accountName: string; balance: number; txns: Txn[] }; mail: Mail[]; calendar: CalEvent[] };
+  puzzles: Puzzle[];
+  reveal: { summary: string; timeline: string[] };
+}
