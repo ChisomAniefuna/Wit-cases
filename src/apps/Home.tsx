@@ -36,7 +36,7 @@ export function Home({ c, score, unread, onOpen, onPro, onExit }: Props) {
       </div>
       <div className="app-grid">
         {GRID.map((a) => (
-          <button key={a.id} className={`app-icon ${a.id}`} onClick={() => onOpen(a.id)}>
+          <button key={a.id} className={`app-icon app-${a.id}`} onClick={() => onOpen(a.id)}>
             <span className="glyph"><Glyph name={a.id} /></span>
             {a.label}
           </button>
@@ -53,13 +53,13 @@ export function Home({ c, score, unread, onOpen, onPro, onExit }: Props) {
         </button>
       </div>
       <div className="dock">
-        <button className="app-icon witness" onClick={() => onOpen('witness')}>
+        <button className="app-icon app-witness" onClick={() => onOpen('witness')}>
           <span className="glyph"><Glyph name="witness" /></span>
           {unread > 0 && <span className="badge" aria-label={`${unread} unread`}>{unread}</span>}
           {witness.name.split(' ')[0]}
           <span className="sr-only" style={{ position: 'absolute', width: 1, height: 1, overflow: 'hidden', clip: 'rect(0 0 0 0)' }}>{witness.name}</span>
         </button>
-        <button className="app-icon notes" onClick={() => onOpen('notes')}>
+        <button className="app-icon app-notes" onClick={() => onOpen('notes')}>
           <span className="glyph"><Glyph name="notes" /></span>
           Case notes
         </button>

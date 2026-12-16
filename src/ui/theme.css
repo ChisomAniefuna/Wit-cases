@@ -151,11 +151,12 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 600; margin: 0; letter-spac
 .app-icon { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 11px; color: var(--ink); position: relative; }
 .app-icon .glyph { width: 58px; height: 58px; border-radius: 15px; display: grid; place-items: center; background: linear-gradient(160deg, #26262d, #17171b); border: 1px solid #303038; box-shadow: 0 4px 12px rgba(0,0,0,0.4); }
 .app-icon .glyph svg { width: 28px; height: 28px; stroke: var(--ink); fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
-.app-icon.witness .glyph { background: linear-gradient(160deg, #3b1512, #1d0b09); border-color: #5a1f1a; }
-.app-icon.notes .glyph { background: linear-gradient(160deg, #3a3222, #1c1810); border-color: #5b4d31; }
+.app-icon.app-witness .glyph { background: linear-gradient(160deg, #3b1512, #1d0b09); border-color: #5a1f1a; }
+.app-icon.app-notes .glyph { background: linear-gradient(160deg, #3a3222, #1c1810); border-color: #5b4d31; }
 .app-icon .badge { position: absolute; top: -5px; right: 6px; min-width: 20px; height: 20px; border-radius: 10px; background: var(--red); color: #fff; font-size: 11px; font-weight: 700; display: grid; place-items: center; padding: 0 5px; }
 .app-icon .pro-badge { position: absolute; top: -4px; right: 2px; }
-.dock { margin-top: auto; margin: auto 14px 14px; padding: 14px 10px; border-radius: 26px; background: rgba(255,255,255,0.05); backdrop-filter: blur(10px); display: grid; grid-template-columns: repeat(4, 1fr); }
+.dock { margin-top: auto; margin: auto 14px 14px; padding: 14px 10px; border-radius: 26px; background: rgba(255,255,255,0.05); backdrop-filter: blur(10px); display: flex; justify-content: space-evenly; }
+.dock .app-icon { width: 80px; }
 
 /* ---------- Chat ---------- */
 .chat { flex: 1; display: flex; flex-direction: column; min-height: 0; background: #0b0b0d; }
@@ -212,7 +213,7 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 600; margin: 0; letter-spac
 /* ---------- Case notes ---------- */
 .notes { background: #121009; flex: 1; display: flex; flex-direction: column; min-height: 0; }
 .notes .total { padding: 16px; display: flex; align-items: baseline; gap: 8px; border-bottom: 1px solid #2b2618; }
-.notes .total b { font-family: var(--serif); font-size: 30px; font-variant-numeric: tabular-nums; }
+.notes .total b { font-family: var(--sans); font-weight: 600; font-size: 30px; font-variant-numeric: tabular-nums; }
 .puzzle-row { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border-bottom: 1px solid #2b2618; width: 100%; }
 .puzzle-row .n { font-family: var(--serif); color: var(--gold); width: 22px; flex: none; }
 .puzzle-row .q { flex: 1; }

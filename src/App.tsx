@@ -27,7 +27,15 @@ function Guarded({ cases, today, page }: Required<Props> & { page: 'case' | 'res
   return page === 'case' ? <CaseScreen key={c.id} c={c} /> : <Result key={c.id} c={c} cases={cases} today={today} />;
 }
 
-export function AppRoutes({ cases = CASES, today = todayLocal() }: Props) {
+/** Dev builds accept ?today=YYYY-MM-DD so unreleased cases can be reviewed. Production ignores it. */
+function devToday(): string | undefined {
+  if (!import.meta.env.DEV || typeof location === 'undefined') return undefined;
+  const q = new URLSearchParams(location.search).get('today');
+  if (q && /^\d{4}-\d{2}-\d{2}$/.test(q)) sessionStorage.setItem('witness.devToday', q);
+  return sessionStorage.getItem('witness.devToday') ?? undefined;
+}
+
+export function AppRoutes({ cases = CASES, today = devToday() ?? todayLocal() }: Props) {
   return (
     <PhoneFrame>
       <Routes>
