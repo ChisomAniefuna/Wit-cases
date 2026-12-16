@@ -6,6 +6,7 @@ import { useCaseRun } from '../game/useCaseRun';
 import { applyAttempt } from '../game/scoring';
 import { track } from '../lib/analytics';
 import { timing } from '../ui/timing';
+import { loadSeen, saveSeen } from '../game/seen';
 import { AnswerSheet, type Draft } from '../ui/AnswerSheet';
 import { ProTeaser, type ProFeature } from '../ui/ProTeaser';
 import type { AppId, AppProps } from '../apps/types';
@@ -19,17 +20,6 @@ import { Mail } from '../apps/Mail';
 import { Calendar } from '../apps/Calendar';
 import { InnerCircle } from '../apps/InnerCircle';
 import { CaseNotes } from '../apps/CaseNotes';
-
-const SEEN_KEY = 'witness.seen.v1';
-function loadSeen(caseId: string): number {
-  try { return Number(JSON.parse(localStorage.getItem(SEEN_KEY) ?? '{}')[caseId]) || 0; } catch { return 0; }
-}
-function saveSeen(caseId: string, n: number) {
-  try {
-    const all = JSON.parse(localStorage.getItem(SEEN_KEY) ?? '{}');
-    localStorage.setItem(SEEN_KEY, JSON.stringify({ ...all, [caseId]: n }));
-  } catch { /* ignore */ }
-}
 
 const EVIDENCE_APPS: Partial<Record<AppId, (p: AppProps) => React.ReactElement>> = {
   messages: Messages, photos: Photos, phone: PhoneApp, bank: Bank, mail: Mail, calendar: Calendar, circle: InnerCircle,
@@ -74,6 +64,7 @@ export function CaseScreen({ c }: { c: CaseFile }) {
   };
 
   const closeCase = () => {
+    track('case_finished', { case_id: c.id, score: api.score });
     api.finish();
     navigate(`/case/${c.id}/result`);
   };
