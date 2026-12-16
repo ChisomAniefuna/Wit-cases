@@ -13,10 +13,11 @@ export function CaseSelect({ cases, progress, today }: { cases: CaseFile[]; prog
   return (
     <div className="scroll">
       <header className="brand">
+        <Link to="/" className="brand-back">‹ About Witness</Link>
         <h1>WITNESS</h1>
         <p>A phone. A witness. A death that wasn't an accident.</p>
       </header>
-      <div className="case-list">
+      <div className="case-list" data-testid="case-list">
         {cases.length === 0 && <p className="empty">The first case files open soon.</p>}
         {cases.map((c) => {
           const reason = lockReason(c, cases, progress, today);

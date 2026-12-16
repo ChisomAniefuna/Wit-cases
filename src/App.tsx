@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { Route, Routes, useLocation, useParams } from 'react-router-dom';
+import { Outlet, Route, Routes, useLocation, useParams } from 'react-router-dom';
 import type { CaseFile } from './cases/types';
 import { CASES } from './cases';
 import { loadProgress, lockReason } from './game/progress';
@@ -9,6 +9,7 @@ import { CaseSelect, lockLabel } from './screens/CaseSelect';
 import { LockedCase } from './screens/LockedCase';
 import { CaseScreen } from './screens/CaseScreen';
 import { Result } from './screens/Result';
+import { Landing } from './screens/Landing';
 
 interface Props { cases?: CaseFile[]; today?: string }
 
@@ -37,13 +38,14 @@ function devToday(): string | undefined {
 
 export function AppRoutes({ cases = CASES, today = devToday() ?? todayLocal() }: Props) {
   return (
-    <PhoneFrame>
-      <Routes>
-        <Route path="/" element={<Home cases={cases} today={today} />} />
+    <Routes>
+      <Route path="/" element={<Landing cases={cases} today={today} />} />
+      <Route element={<PhoneFrame><Outlet /></PhoneFrame>}>
+        <Route path="/cases" element={<Home cases={cases} today={today} />} />
         <Route path="/case/:id" element={<Guarded cases={cases} today={today} page="case" />} />
         <Route path="/case/:id/result" element={<Guarded cases={cases} today={today} page="result" />} />
         <Route path="*" element={<LockedCase />} />
-      </Routes>
-    </PhoneFrame>
+      </Route>
+    </Routes>
   );
 }

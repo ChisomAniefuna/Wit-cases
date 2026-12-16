@@ -101,7 +101,7 @@ export function CaseScreen({ c }: { c: CaseFile }) {
         unread={unread}
         onOpen={(a) => (picking && (a === 'notes' || a === 'witness') ? undefined : openApp(a))}
         onPro={(f) => { track('pro_feature_tapped', { case_id: c.id, feature: f }); setPro(f); }}
-        onExit={picking ? undefined : () => navigate('/')}
+        onExit={picking ? undefined : () => navigate('/cases')}
       />
     );
   }

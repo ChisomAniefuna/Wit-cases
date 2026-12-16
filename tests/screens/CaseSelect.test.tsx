@@ -16,17 +16,17 @@ function renderAt(path: string, today = '2026-12-24') {
 describe('CaseSelect', () => {
   it('a released, unlocked case shows title, hook and best score', () => {
     saveProgress({ version: 1, cases: { 'case-1': { bestScore: 640, finishedOnce: true, run: null } } });
-    renderAt('/');
+    renderAt('/cases');
     expect(screen.getByText('Silent Night')).toBeInTheDocument();
     expect(screen.getByText('Hook 1')).toBeInTheDocument();
     expect(screen.getByText(/Best 640/)).toBeInTheDocument();
   });
   it('a case not yet released shows its release date', () => {
-    renderAt('/');
+    renderAt('/cases');
     expect(screen.getByText('Coming 30 Dec')).toBeInTheDocument();
   });
   it('a case whose previous case is unfinished says so', () => {
-    renderAt('/');
+    renderAt('/cases');
     expect(screen.getByText('Finish case 1 first')).toBeInTheDocument();
   });
   it('visiting a locked case link renders the locked screen instead of the case', () => {

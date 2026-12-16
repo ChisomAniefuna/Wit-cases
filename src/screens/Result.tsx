@@ -71,7 +71,7 @@ export function Result({ c, cases, today }: { c: CaseFile; cases: CaseFile[]; to
           {next && nextReason === 'not-released' && <p className="muted" style={{ textAlign: 'center' }}>Case {next.number} opens {releaseLabel(next.releaseDate).replace('Coming ', '')}</p>}
           {!next && <p className="muted" style={{ textAlign: 'center' }}>More cases are on the way.</p>}
           <button className="btn ghost block" onClick={playAgain}>Play again</button>
-          <Link className="btn ghost block" to="/">All cases</Link>
+          <Link className="btn ghost block" to="/cases">All cases</Link>
         </div>
       </div>
     </div>
