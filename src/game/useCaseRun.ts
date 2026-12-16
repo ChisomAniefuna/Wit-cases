@@ -1,6 +1,6 @@
 import { useCallback, useMemo, useRef, useState } from 'react';
 import type { CaseFile, ItemId } from '../cases/types';
-import { advance, followUpFor, statementsInLog } from './chat';
+import { advance, freeChoiceIndex, followUpFor, statementsInLog } from './chat';
 import { finishRun, loadProgress, saveProgress, startRun, type CaseRun, type Progress } from './progress';
 import { applyAttempt, caseScore, judge, skip, type AttemptResult } from './scoring';
 import { isUnlocked, visibleItemIds } from './visibility';
@@ -27,6 +27,8 @@ function initial(c: CaseFile): Progress {
   return p;
 }
 
+export const MAX_TYPED = 280;
+
 export function chatHasEnded(c: CaseFile, run: CaseRun): boolean {
   return run.chatLog.some((id) => c.chat.nodes.find((n) => n.id === id)?.end);
 }
@@ -48,6 +50,23 @@ export function useCaseRun(c: CaseFile) {
     const { log, stopAt } = advance(c.chat, run.chatNodeId, choiceIndex);
     if (!log.length) return;
     commit(withRun(ref.current, c, { ...run, chatLog: [...run.chatLog, ...log.map((n) => n.id)], chatNodeId: stopAt.id }));
+  }, [c, commit]);
+
+  /** A reply the player typed. The witness answers with the node's free branch; the bubble shows the typed text. */
+  const say = useCallback((text: string) => {
+    const clean = text.trim().slice(0, MAX_TYPED);
+    if (!clean) return;
+    const run = current();
+    const index = freeChoiceIndex(c.chat, run.chatNodeId);
+    if (index === null) return;
+    const { log, stopAt } = advance(c.chat, run.chatNodeId, index);
+    if (!log.length) return;
+    commit(withRun(ref.current, c, {
+      ...run,
+      chatLog: [...run.chatLog, ...log.map((n) => n.id)],
+      chatNodeId: stopAt.id,
+      typed: { ...(run.typed ?? {}), [log[0].id]: clean },
+    }));
   }, [c, commit]);
 
   const answer = useCallback((puzzleId: string, ans: string, proof: ItemId): AttemptResult => {
@@ -103,6 +122,7 @@ export function useCaseRun(c: CaseFile) {
     bestScore: progress.cases[c.id].bestScore,
     chatEnded: chatHasEnded(c, run),
     choose,
+    say,
     answer,
     skipPuzzle,
     finish,

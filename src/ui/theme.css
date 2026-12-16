@@ -250,3 +250,9 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 600; margin: 0; letter-spac
 .result .missed { color: var(--ink-2); font-size: 14px; }
 .result .missed li { margin-bottom: 8px; }
 .result .actions { display: flex; flex-direction: column; gap: 10px; margin-top: 28px; }
+
+/* ---------- Chat compose ---------- */
+.compose { display: flex; gap: 8px; align-items: center; margin-top: 2px; }
+.compose input { flex: 1; min-width: 0; padding: 10px 14px; border-radius: 20px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); font-size: 16px; }
+.compose input::placeholder { color: var(--ink-3); }
+.compose button { flex: none; width: 36px; height: 36px; border-radius: 50%; background: var(--red); color: #fff; font-size: 18px; font-weight: 700; display: grid; place-items: center; text-align: center; }

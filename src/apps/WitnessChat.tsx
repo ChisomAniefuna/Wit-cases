@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import type { CaseFile, ChatNode } from '../cases/types';
 import type { CaseRunApi } from '../game/useCaseRun';
 import { AppBar } from '../ui/AppBar';
@@ -6,7 +6,7 @@ import { Avatar } from '../ui/Avatar';
 
 interface Props {
   c: CaseFile;
-  api: Pick<CaseRunApi, 'run' | 'chatEnded' | 'choose'>;
+  api: Pick<CaseRunApi, 'run' | 'chatEnded' | 'choose'> & Partial<Pick<CaseRunApi, 'say'>>;
   typingMs?: number;
   seenCount: number;
   onSeen(count: number): void;
@@ -19,6 +19,7 @@ export function WitnessChat({ c, api, typingMs = 600, seenCount, onSeen, onOpenP
   const nodes = api.run.chatLog.map((id) => c.chat.nodes.find((n) => n.id === id)).filter(Boolean) as ChatNode[];
   const [revealed, setRevealed] = useState(() => Math.min(seenCount, nodes.length));
   const [typing, setTyping] = useState(false);
+  const [draft, setDraft] = useState('');
   const logRef = useRef<HTMLDivElement>(null);
 
   // Reveal new nodes one by one; witness lines get a typing indicator first.
@@ -41,6 +42,13 @@ export function WitnessChat({ c, api, typingMs = 600, seenCount, onSeen, onOpenP
   const allShown = revealed >= nodes.length;
   const current = c.chat.nodes.find((n) => n.id === api.run.chatNodeId);
   const choices = allShown && current?.choices?.length ? current.choices : null;
+  const textFor = (n: ChatNode) => (n.from === 'player' ? api.run.typed?.[n.id] ?? n.text : n.text);
+  const send = (e: FormEvent) => {
+    e.preventDefault();
+    if (!draft.trim() || !api.say) return;
+    api.say(draft);
+    setDraft('');
+  };
 
   return (
     <div className="chat">
@@ -51,7 +59,7 @@ export function WitnessChat({ c, api, typingMs = 600, seenCount, onSeen, onOpenP
       <div className="chat-log" ref={logRef}>
         <div className="day-sep">Today</div>
         {nodes.slice(0, revealed).map((n, i) => (
-          <div key={`${n.id}-${i}`} className={`bubble ${n.from === 'player' ? 'me' : 'them'}`}>{n.text}</div>
+          <div key={`${n.id}-${i}`} className={`bubble ${n.from === 'player' ? 'me' : 'them'}`}>{textFor(n)}</div>
         ))}
         {typing && <div className="typing" aria-label={`${witness.name} is typing`}><i /><i /><i /></div>}
       </div>
@@ -60,6 +68,19 @@ export function WitnessChat({ c, api, typingMs = 600, seenCount, onSeen, onOpenP
           {choices.map((ch, i) => (
             <button key={ch.next + i} className="reply" onClick={() => api.choose(i)}>{ch.label}</button>
           ))}
+          {api.say && (
+            <form className="compose" onSubmit={send}>
+              <input
+                aria-label="Type your own reply"
+                placeholder="Or type your own reply"
+                value={draft}
+                maxLength={280}
+                onChange={(e) => setDraft(e.target.value)}
+                enterKeyHint="send"
+              />
+              <button type="submit" aria-label="Send" disabled={!draft.trim()}>↑</button>
+            </form>
+          )}
         </div>
       )}
       {allShown && api.chatEnded && onOpenPhone && (

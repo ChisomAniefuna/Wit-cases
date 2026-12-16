@@ -44,6 +44,16 @@ describe('progress storage', () => {
     saveProgress(p, storage);
     expect(loadProgress(storage)).toEqual(p);
   });
+  it('round-trips typed replies and drops a corrupted typed map', () => {
+    const p = startRun(emptyProgress(), case1);
+    p.cases['case-1'].run!.typed = { n3: 'hey, it is me' };
+    saveProgress(p, storage);
+    expect(loadProgress(storage).cases['case-1'].run!.typed).toEqual({ n3: 'hey, it is me' });
+    const raw = JSON.parse(storage.getItem(STORAGE_KEY)!);
+    raw.cases['case-1'].run.typed = { n3: 5 };
+    storage.setItem(STORAGE_KEY, JSON.stringify(raw));
+    expect(loadProgress(storage).cases['case-1'].run!.typed).toEqual({});
+  });
   it('saveProgress does not throw when storage is full or blocked', () => {
     const broken = { setItem: () => { throw new Error('quota'); } } as unknown as Storage;
     expect(() => saveProgress(empty, broken)).not.toThrow();

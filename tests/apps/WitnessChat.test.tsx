@@ -31,6 +31,25 @@ describe('WitnessChat', () => {
     expect(screen.queryByRole('button', { name: 'What happened?' })).not.toBeInTheDocument();
   });
 
+  it('the player can type their own reply instead of picking one', async () => {
+    render(<Harness />);
+    const box = await screen.findByRole('textbox', { name: 'Type your own reply' });
+    await userEvent.type(box, 'I am a friend of the family');
+    await userEvent.click(screen.getByRole('button', { name: 'Send' }));
+    const mine = await screen.findByText('I am a friend of the family');
+    expect(mine.closest('.bubble')).toHaveClass('me');
+    expect(screen.queryByText('What happened?')).not.toBeInTheDocument();
+    expect(await screen.findByText('I was at home all night.')).toBeInTheDocument();
+    expect(screen.queryByRole('textbox', { name: 'Type your own reply' })).not.toBeInTheDocument();
+  });
+
+  it('Send is disabled until something is typed, and Enter sends', async () => {
+    render(<Harness />);
+    expect(await screen.findByRole('button', { name: 'Send' })).toBeDisabled();
+    await userEvent.type(screen.getByRole('textbox', { name: 'Type your own reply' }), 'hello{Enter}');
+    expect(await screen.findByText('hello')).toBeInTheDocument();
+  });
+
   it('when the end is reached an "Open the phone" button appears', async () => {
     const onOpen = vi.fn();
     render(<Harness onOpenPhone={onOpen} />);

@@ -36,8 +36,8 @@ export const case1: CaseFile = {
   chat: {
     start: 'c1',
     nodes: [
-      { id: 'c1', from: 'witness', text: 'Hello? Is this the detective? Daniel Whitcombe, my father\'s solicitor, gave me your number.', next: 'c2' },
-      { id: 'c2', from: 'witness', text: 'My name is Clara Hale-Mensah. My father, Edmund, died last night. Christmas Eve.', choices: [
+      { id: 'c1', from: 'witness', text: "Hello? Daniel Whitcombe, my father's solicitor, gave me this number. He said you might be able to help.", next: 'c2' },
+      { id: 'c2', from: 'witness', text: 'My name is Clara Hale-Mensah. My father, Edmund, died last night. Christmas Eve.', freeChoice: 0, choices: [
         { label: "I'm so sorry. What happened?", next: 'pa' },
         { label: 'Why message a detective and not the police?', next: 'pb' },
       ] },
@@ -47,24 +47,24 @@ export const case1: CaseFile = {
       { id: 'c3b', from: 'witness', text: "The police have been. They think he fell. Daniel said a fresh pair of eyes couldn't hurt, and Dad's phone hasn't stopped buzzing.", next: 'c3b2' },
       { id: 'c3b2', from: 'witness', text: 'I found him at the bottom of the cellar steps at ten to seven this morning.', statementId: 'st-found', next: 'c4' },
       { id: 'c4', from: 'witness', text: 'One of the cellar steps has been loose for weeks. Everyone keeps saying he must have slipped.', statementId: 'st-step', next: 'c5' },
-      { id: 'c5', from: 'witness', text: 'Ask me anything. I want this over with.', choices: [
+      { id: 'c5', from: 'witness', text: 'Ask me anything. I want this over with.', freeChoice: 0, choices: [
         { label: 'Who was in the house last night?', next: 'pc' },
         { label: 'Did he have any enemies?', next: 'pd' },
       ] },
       { id: 'pc', from: 'player', text: 'Who was in the house last night?', next: 'c6c' },
-      { id: 'c6c', from: 'witness', text: 'Me, my husband Kwame, our son Theo, and Dad. Priya, his carer, went home at ten, like always.', statementId: 'st-priya', next: 'c7c' },
+      { id: 'c6c', from: 'witness', text: 'Last night it was me, my husband Kwame, our son Theo, and Dad in the house. Priya, his carer, went home at ten, like always.', statementId: 'st-priya', next: 'c7c' },
       { id: 'c7c', from: 'witness', text: "My brother Rupert is staying too, but he was at the Plough until gone midnight. He didn't even know until I woke him.", statementId: 'st-pub', next: 'c8' },
       { id: 'pd', from: 'player', text: 'Did he have any enemies?', next: 'c6d' },
       { id: 'c6d', from: 'witness', text: "Dad? He made furniture and grew prize leeks. He didn't have enemies.", next: 'c7d' },
       { id: 'c7d', from: 'witness', text: "My brother Rupert was at the Plough until gone midnight. He didn't even know until I woke him.", statementId: 'st-pub', next: 'c7d2' },
       { id: 'c7d2', from: 'witness', text: 'And Priya, his carer, went home at ten, like always. So it was only family in the house.', statementId: 'st-priya', next: 'c8' },
       { id: 'c8', from: 'witness', text: "Dad said goodnight to us around half ten and went up. That's the last time I saw him.", statementId: 'st-goodnight', next: 'c9' },
-      { id: 'c9', from: 'witness', text: 'Sorry. I keep thinking about his face.', choices: [
+      { id: 'c9', from: 'witness', text: 'Sorry. I keep thinking about his face.', freeChoice: 0, choices: [
         { label: 'Was anything worrying him?', next: 'pe' },
         { label: 'Who inherits?', next: 'pf' },
       ] },
       { id: 'pe', from: 'player', text: 'Was anything worrying him?', next: 'c10e' },
-      { id: 'c10e', from: 'witness', text: 'Only the business, and the business always worried him. Nothing new.', next: 'c11' },
+      { id: 'c10e', from: 'witness', text: 'If anything was worrying Dad, it was the business, and the business always worried him. Nothing new.', next: 'c11' },
       { id: 'pf', from: 'player', text: 'Who inherits?', next: 'c10f' },
       { id: 'c10f', from: 'witness', text: "Rupert and me, half each. It's never been a secret.", next: 'c11' },
       { id: 'c11', from: 'witness', text: 'And before you ask, Dad never said a word to any of us about changing his will.', statementId: 'st-will', next: 'c12' },

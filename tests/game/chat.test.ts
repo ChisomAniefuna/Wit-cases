@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { advance, followUpFor, statementsInLog } from '../../src/game/chat';
+import { advance, freeChoiceIndex, followUpFor, statementsInLog } from '../../src/game/chat';
 import { fixtureCase } from '../fixtures/fixtureCase';
 
 const script = fixtureCase.chat;
@@ -28,6 +28,12 @@ describe('chat', () => {
     expect(r.stopAt.id).toBe('n2');
   });
   it('a dead-end follow-up node is logged and stops', () => expect(ids(advance(script, 'n7').log)).toEqual(['n7']));
+  it('a typed reply follows choice 0 unless the node names another', () => {
+    expect(freeChoiceIndex(script, 'n2')).toBe(0);
+    const custom = { ...script, nodes: script.nodes.map((n) => (n.id === 'n2' ? { ...n, freeChoice: 1 } : n)) };
+    expect(freeChoiceIndex(custom, 'n2')).toBe(1);
+    expect(freeChoiceIndex(script, 'n6')).toBeNull();
+  });
   it('followUpFor returns afterCaught node or null', () => {
     expect(followUpFor(script, 'p10')).toBe('n7');
     expect(followUpFor(script, 'p1')).toBeNull();

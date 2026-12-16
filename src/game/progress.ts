@@ -1,7 +1,10 @@
 import type { CaseFile } from '../cases/types';
 import { freshPuzzle, type PuzzleState } from './scoring';
 
-export interface CaseRun { chatNodeId: string; chatLog: string[]; puzzles: Record<string, PuzzleState>; caughtLies: string[]; finished: boolean }
+export interface CaseRun {
+  chatNodeId: string; chatLog: string[]; puzzles: Record<string, PuzzleState>; caughtLies: string[]; finished: boolean;
+  typed?: Record<string, string>; // player node id -> what the player typed instead of the preset reply
+}
 export interface CaseProgress { bestScore: number; finishedOnce: boolean; run: CaseRun | null }
 export interface Progress { version: 1; cases: Record<string, CaseProgress> }
 export const STORAGE_KEY = 'witness.progress.v1';
@@ -40,13 +43,19 @@ export function loadProgress(storage: Storage | undefined = defaultStorage()): P
       cases[id] = {
         bestScore: typeof entry.bestScore === 'number' ? entry.bestScore : 0,
         finishedOnce: entry.finishedOnce === true,
-        run: isRun(entry.run) ? entry.run : null,
+        run: isRun(entry.run) ? cleanTyped(entry.run) : null,
       };
     }
     return { version: 1, cases };
   } catch {
     return emptyProgress();
   }
+}
+
+function cleanTyped(run: CaseRun): CaseRun {
+  if (run.typed === undefined) return run;
+  const ok = isObj(run.typed) && Object.values(run.typed).every((v) => typeof v === 'string');
+  return { ...run, typed: ok ? run.typed : {} };
 }
 
 export function saveProgress(p: Progress, storage: Storage | undefined = defaultStorage()): void {

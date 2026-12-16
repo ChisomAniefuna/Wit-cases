@@ -21,6 +21,23 @@ describe('useCaseRun', () => {
     expect(result.current.visible.has('pho-2')).toBe(true);
   });
 
+  it('say() sends a typed reply: it follows the free branch and keeps the text', () => {
+    const { result } = renderHook(() => useCaseRun(c));
+    act(() => result.current.say('  Hi Anna, I am a friend of the family.  '));
+    expect(result.current.run.chatLog).toEqual(['n1', 'n2', 'n3', 'n5', 'n6']);
+    expect(result.current.run.typed).toEqual({ n3: 'Hi Anna, I am a friend of the family.' });
+  });
+
+  it('say() ignores empty text, caps length, and does nothing when there is no choice to answer', () => {
+    const { result } = renderHook(() => useCaseRun(c));
+    act(() => result.current.say('   '));
+    expect(result.current.run.chatLog).toEqual(['n1', 'n2']);
+    act(() => result.current.say('x'.repeat(500)));
+    expect(result.current.run.typed!.n3).toHaveLength(280);
+    act(() => result.current.say('again'));
+    expect(result.current.run.chatLog).toEqual(['n1', 'n2', 'n3', 'n5', 'n6']);
+  });
+
   it('answering correctly updates score and persists', () => {
     const { result } = renderHook(() => useCaseRun(c));
     let r: string = '';

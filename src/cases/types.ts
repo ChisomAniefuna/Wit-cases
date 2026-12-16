@@ -16,6 +16,7 @@ export interface ChatNode {
   text: string;
   statementId?: string; // marks a witness claim a lie puzzle can target
   choices?: { label: string; next: string }[]; // player reply buttons; absent = auto-continue via `next`
+  freeChoice?: number; // which choice a typed reply follows (default 0); the witness answers with that branch
   next?: string;
   end?: boolean; // last node of the opening chat
 }

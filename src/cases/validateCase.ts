@@ -23,6 +23,7 @@ const schema = z.object({
       text: z.string(),
       statementId: z.string().optional(),
       choices: z.array(z.object({ label: z.string(), next: z.string() })).optional(),
+      freeChoice: z.number().int().optional(),
       next: z.string().optional(),
       end: z.boolean().optional(),
     })),
@@ -104,6 +105,11 @@ export function validateCase(c: CaseFile): string[] {
   for (const n of c.chat.nodes) {
     const nexts = [...(n.choices ?? []).map((ch) => ch.next), ...(n.next ? [n.next] : [])];
     for (const nx of nexts) if (!nodeIds.has(nx)) errors.push(`Chat node "${n.id}": next "${nx}" does not exist`);
+    if (n.freeChoice !== undefined && !n.choices?.[n.freeChoice]) errors.push(`Chat node "${n.id}": freeChoice ${n.freeChoice} is not one of its choices`);
+    for (const ch of n.choices ?? []) {
+      const target = c.chat.nodes.find((x) => x.id === ch.next);
+      if (target && target.from !== 'player') errors.push(`Chat node "${n.id}": choice "${ch.label}" must lead to a player node`);
+    }
   }
   for (const a of c.chat.afterCaught) {
     if (!puzzleIds.has(a.puzzleId)) errors.push(`afterCaught: puzzle "${a.puzzleId}" does not exist`);

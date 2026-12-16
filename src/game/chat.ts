@@ -34,6 +34,13 @@ export function advance(script: ChatScript, fromNodeId: string, choiceIndex?: nu
   return { log, stopAt: current };
 }
 
+/** The choice a typed reply follows at this node, or null if the node takes no reply. */
+export function freeChoiceIndex(script: ChatScript, nodeId: string): number | null {
+  const n = script.nodes.find((x) => x.id === nodeId);
+  if (!n?.choices?.length) return null;
+  return n.freeChoice ?? 0;
+}
+
 export function followUpFor(script: ChatScript, puzzleId: string): string | null {
   return script.afterCaught.find((a) => a.puzzleId === puzzleId)?.nodeId ?? null;
 }

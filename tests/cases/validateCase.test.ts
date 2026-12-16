@@ -55,6 +55,12 @@ describe('validateCase', () => {
     expect(validateCase(c)).toContain('Chat node "n2": next "n99" does not exist');
   });
 
+  it('rejects a freeChoice that is not one of the choices', () => {
+    const c = clone();
+    c.chat.nodes[1].freeChoice = 2;
+    expect(validateCase(c)).toContain('Chat node "n2": freeChoice 2 is not one of its choices');
+  });
+
   it('rejects em dashes in any text', () => {
     const c = clone();
     c.phone.mail[0].body = 'Signed — attached.';
