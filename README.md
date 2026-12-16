@@ -1,0 +1,36 @@
+# Witness
+
+A mobile-first web detective game. Each case is a dead person's phone: a witness messages you first, then you dig through the phone and solve 10 scored puzzles.
+
+Design: [docs/design.md](docs/design.md) · Build plan: [docs/plan.md](docs/plan.md)
+
+## Run it
+
+```bash
+npm install
+npm run dev
+```
+
+Cases unlock on their release date. To play an unreleased case in dev, open `http://localhost:5173/?today=2026-12-23` (dev builds only; production ignores it).
+
+```bash
+npm test         # full test suite, including a playthrough of every chat path in every case
+npm run build    # production build + per-case link-preview pages in dist/case/<id>/
+```
+
+## Adding a case
+
+1. Write `src/cases/case-N.ts` (see `case-1.ts`) and put its images in `public/cases/case-N/`.
+2. Register it in `src/cases/index.ts`.
+3. Add a 1200x630 preview image at `public/og/case-N.png`.
+4. `npm test` must pass: the validator checks every id and reference, and the content test plays every chat branch and solves every puzzle.
+
+## Going live (Victoria)
+
+1. Create a GitHub repo and push this folder to `main`.
+2. Create a Firebase project with Hosting and Firestore. Put its id in `.firebaserc`. Deploy `firestore.rules`.
+3. Create a PostHog project.
+4. Add GitHub secrets: `FIREBASE_SERVICE_ACCOUNT`, `VITE_POSTHOG_KEY`, `VITE_POSTHOG_HOST`, `VITE_FIREBASE_API_KEY`, `VITE_FIREBASE_AUTH_DOMAIN`, `VITE_FIREBASE_PROJECT_ID`, `VITE_FIREBASE_APP_ID`. Add a repository variable `SITE_URL` (for example `https://witness.example`).
+5. Push to `main`. The workflow tests, builds and deploys.
+
+Everything optional is optional: without PostHog keys analytics is off; without Firebase config the waitlist shows a polite retry message.
