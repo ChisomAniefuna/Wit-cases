@@ -6,6 +6,9 @@ import '@fontsource/inter/600.css';
 import '@fontsource/playfair-display/600.css';
 import './ui/theme.css';
 import { AppRoutes } from './App';
+import { initAnalytics } from './lib/analytics';
+
+initAnalytics();
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
