@@ -1,4 +1,5 @@
 import type { CaseFile } from '../cases/types';
+import { localeOf, t } from '../i18n';
 
 export function formatMoney(amount: number, c: CaseFile): string {
   return new Intl.NumberFormat(c.setting.locale, { style: 'currency', currency: c.setting.currency, signDisplay: 'auto' })
@@ -30,13 +31,17 @@ export function formatDuration(sec: number): string {
   if (sec <= 0) return '';
   const m = Math.floor(sec / 60);
   const s = sec % 60;
-  return m ? `${m}m ${s.toString().padStart(2, '0')}s` : `${s}s`;
+  return m ? t('duration.ms', { m, s: s.toString().padStart(2, '0') }) : t('duration.s', { s });
+}
+
+/** "30 Dec" for a YYYY-MM-DD release date, in the player's language. */
+export function releaseDay(releaseDate: string): string {
+  return new Intl.DateTimeFormat(localeOf(), { day: 'numeric', month: 'short' }).format(parseLocal(releaseDate));
 }
 
 /** "Coming 30 Dec" style label for a YYYY-MM-DD release date. */
 export function releaseLabel(releaseDate: string): string {
-  const d = parseLocal(releaseDate);
-  return `Coming ${d.getDate()} ${d.toLocaleString('en-GB', { month: 'short' })}`;
+  return t('release.coming', { date: releaseDay(releaseDate) });
 }
 
 export function todayLocal(now: Date = new Date()): string {

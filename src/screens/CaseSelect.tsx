@@ -3,29 +3,34 @@ import type { CaseFile } from '../cases/types';
 import { lockReason, type Progress } from '../game/progress';
 import { releaseLabel } from '../lib/format';
 import { upcomingNote } from '../lib/upcoming';
+import { t } from '../i18n';
+import { LangPicker } from '../i18n/LangPicker';
 
 export function lockLabel(c: CaseFile, all: CaseFile[], reason: ReturnType<typeof lockReason>): string {
   if (reason === 'not-released') return releaseLabel(c.releaseDate);
   const prev = all.filter((o) => o.number < c.number).sort((a, b) => b.number - a.number)[0];
-  return `Finish case ${prev?.number ?? c.number - 1} first`;
+  return t('cs.finishFirst', { n: prev?.number ?? c.number - 1 });
 }
 
 export function CaseSelect({ cases, progress, today }: { cases: CaseFile[]; progress: Progress; today: string }) {
   return (
     <div className="scroll">
       <header className="brand">
-        <Link to="/" className="brand-back">‹ About Witness</Link>
+        <div className="brand-top">
+          <Link to="/" className="brand-back">{t('cs.about')}</Link>
+          <LangPicker />
+        </div>
         <h1>WITNESS</h1>
-        <p>Pick a case. Every phone belongs to someone who didn't make it home.</p>
+        <p>{t('cs.sub')}</p>
       </header>
       <div className="case-list" data-testid="case-list">
-        {cases.length === 0 && <p className="empty">The first case files open soon.</p>}
+        {cases.length === 0 && <p className="empty">{t('cs.empty')}</p>}
         {cases.map((c) => {
           const reason = lockReason(c, cases, progress, today);
           const entry = progress.cases[c.id];
           const inner = (
             <>
-              <div className="num" aria-label={`Case ${c.number}`}>{c.number}</div>
+              <div className="num" aria-label={t('cs.caseAria', { n: c.number })}>{c.number}</div>
               <div className="place">{c.setting.country}</div>
               <h2>{c.title}</h2>
               <p>{c.hook}</p>
@@ -33,12 +38,12 @@ export function CaseSelect({ cases, progress, today }: { cases: CaseFile[]; prog
                 {reason
                   ? lockLabel(c, cases, reason)
                   : entry?.finishedOnce
-                    ? `Closed. Best score ${entry.bestScore} of 1000`
+                    ? t('cs.closed', { score: entry.bestScore })
                     : entry?.run && !entry.run.finished
-                      ? 'Continue the case'
-                      : 'Open the case'}
+                      ? t('cs.continue')
+                      : t('cs.open')}
               </div>
-              {entry?.finishedOnce && !reason && <span className="stamp">Closed</span>}
+              {entry?.finishedOnce && !reason && <span className="stamp">{t('cs.stamp')}</span>}
             </>
           );
           return reason ? (

@@ -5,6 +5,7 @@ import '@fontsource/big-shoulders-display/700';
 import '@fontsource/big-shoulders-display/800';
 import './ui/theme.css';
 import { AppRoutes } from './App';
+import { LangProvider } from './i18n/LangProvider';
 import { initAnalytics } from './lib/analytics';
 import { landingSource } from './lib/waitlist';
 
@@ -14,7 +15,9 @@ landingSource();
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <BrowserRouter>
-      <AppRoutes />
+      <LangProvider>
+        <AppRoutes />
+      </LangProvider>
     </BrowserRouter>
   </StrictMode>,
 );

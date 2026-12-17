@@ -21,6 +21,7 @@ import { Mail } from '../apps/Mail';
 import { Calendar } from '../apps/Calendar';
 import { InnerCircle } from '../apps/InnerCircle';
 import { CaseNotes } from '../apps/CaseNotes';
+import { t } from '../i18n';
 
 const EVIDENCE_APPS: Partial<Record<AppId, (p: AppProps) => React.ReactElement>> = {
   messages: Messages, photos: Photos, phone: PhoneApp, bank: Bank, mail: Mail, calendar: Calendar, circle: InnerCircle,
@@ -113,8 +114,8 @@ export function CaseScreen({ c }: { c: CaseFile }) {
     <div data-testid="case-screen" className={`screen${picking ? ' picking' : ''}`}>
       {picking && (
         <div className="pick-banner" role="status">
-          <span>{picking === 'proof' ? 'Tap the item that proves it.' : 'Tap your answer in the phone.'}</span>
-          <button onClick={cancelPick}>Cancel</button>
+          <span>{picking === 'proof' ? t('pick.proof') : t('pick.answer')}</span>
+          <button onClick={cancelPick}>{t('pick.cancel')}</button>
         </div>
       )}
       {body}

@@ -10,6 +10,8 @@ import { LockedCase } from './screens/LockedCase';
 import { CaseScreen } from './screens/CaseScreen';
 import { Result } from './screens/Result';
 import { Landing } from './screens/Landing';
+import { useLang } from './i18n/LangProvider';
+import { localizeCase } from './i18n/caseText';
 
 interface Props { cases?: CaseFile[]; today?: string }
 
@@ -36,7 +38,9 @@ function devToday(): string | undefined {
   return sessionStorage.getItem('witness.devToday') ?? undefined;
 }
 
-export function AppRoutes({ cases = CASES, today = devToday() ?? todayLocal() }: Props) {
+export function AppRoutes({ cases: source = CASES, today = devToday() ?? todayLocal() }: Props) {
+  const { lang, texts } = useLang();
+  const cases = useMemo(() => source.map((c) => localizeCase(c, texts[c.id], lang)), [source, texts, lang]);
   return (
     <Routes>
       <Route path="/" element={<Landing cases={cases} today={today} />} />

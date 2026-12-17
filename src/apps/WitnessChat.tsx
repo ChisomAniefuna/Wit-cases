@@ -3,6 +3,7 @@ import type { CaseFile, ChatNode } from '../cases/types';
 import type { CaseRunApi } from '../game/useCaseRun';
 import { AppBar } from '../ui/AppBar';
 import { Avatar } from '../ui/Avatar';
+import { t } from '../i18n';
 
 interface Props {
   c: CaseFile;
@@ -57,11 +58,11 @@ export function WitnessChat({ c, api, typingMs = 600, seenCount, onSeen, onOpenP
         title={<span style={{ display: 'flex', alignItems: 'center', gap: 10 }}><Avatar name={witness.name} src={witness.avatar} /><span>{witness.name}</span></span>}
       />
       <div className="chat-log" ref={logRef}>
-        <div className="day-sep">Today</div>
+        <div className="day-sep">{t('chat.today')}</div>
         {nodes.slice(0, revealed).map((n, i) => (
           <div key={`${n.id}-${i}`} className={`bubble ${n.from === 'player' ? 'me' : 'them'}`}>{textFor(n)}</div>
         ))}
-        {typing && <div className="typing" aria-label={`${witness.name} is typing`}><i /><i /><i /></div>}
+        {typing && <div className="typing" aria-label={t('chat.typing', { name: witness.name })}><i /><i /><i /></div>}
       </div>
       {choices && (
         <div className="chat-replies">
@@ -71,21 +72,21 @@ export function WitnessChat({ c, api, typingMs = 600, seenCount, onSeen, onOpenP
           {api.say && (
             <form className="compose" onSubmit={send}>
               <input
-                aria-label="Type your own reply"
-                placeholder="Or type your own reply"
+                aria-label={t('chat.typeAria')}
+                placeholder={t('chat.typePlaceholder')}
                 value={draft}
                 maxLength={280}
                 onChange={(e) => setDraft(e.target.value)}
                 enterKeyHint="send"
               />
-              <button type="submit" aria-label="Send" disabled={!draft.trim()}>↑</button>
+              <button type="submit" aria-label={t('chat.send')} disabled={!draft.trim()}>↑</button>
             </form>
           )}
         </div>
       )}
       {allShown && api.chatEnded && onOpenPhone && (
         <div className="chat-replies">
-          <button className="btn red block" onClick={onOpenPhone}>Open the phone</button>
+          <button className="btn red block" onClick={onOpenPhone}>{t('chat.openPhone')}</button>
         </div>
       )}
     </div>

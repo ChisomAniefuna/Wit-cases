@@ -3,6 +3,7 @@ import { AppBar } from '../ui/AppBar';
 import { Avatar } from '../ui/Avatar';
 import { EvidenceItem } from './EvidenceItem';
 import type { AppProps } from './types';
+import { t } from '../i18n';
 
 export function InnerCircle({ c, visible, picking, onPick, onBack }: AppProps) {
   const [open, setOpen] = useState<string | null>(null);
@@ -13,7 +14,7 @@ export function InnerCircle({ c, visible, picking, onPick, onBack }: AppProps) {
   if (current) {
     return (
       <>
-        <AppBar title={current.name} onBack={() => setOpen(null)} backLabel="Inner circle" />
+        <AppBar title={current.name} onBack={() => setOpen(null)} backLabel={t('app.circle')} />
         <div className="scroll">
           <EvidenceItem id={current.id} picking={picking} onPick={onPick}>
             <div className="person-view">
@@ -30,7 +31,7 @@ export function InnerCircle({ c, visible, picking, onPick, onBack }: AppProps) {
 
   return (
     <>
-      <AppBar title="Inner circle" onBack={onBack} backLabel="Home" />
+      <AppBar title={t('app.circle')} onBack={onBack} backLabel={t('nav.home')} />
       <div className="scroll">
         {groups.map((g) => (
           <div key={g} role="group" aria-label={g}>

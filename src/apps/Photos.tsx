@@ -4,6 +4,7 @@ import { AppBar } from '../ui/AppBar';
 import { byNewest, formatDateTime } from '../lib/format';
 import { EvidenceItem } from './EvidenceItem';
 import type { AppProps } from './types';
+import { t } from '../i18n';
 
 export function PhotoImage({ photo, className = 'ph' }: { photo: Photo; className?: string }) {
   if (photo.src) return <img className={className} src={photo.src} alt={photo.caption} loading="lazy" />;
@@ -18,7 +19,7 @@ export function Photos({ c, visible, picking, onPick, onBack }: AppProps) {
   if (current) {
     return (
       <>
-        <AppBar title="Photo" onBack={() => setOpen(null)} backLabel="Photos" />
+        <AppBar title={t('photos.title')} onBack={() => setOpen(null)} backLabel={t('app.photos')} />
         <div className="scroll photo-view">
           <EvidenceItem id={current.id} picking={picking} onPick={onPick}>
             <div className="big"><PhotoImage photo={current} /></div>
@@ -34,9 +35,9 @@ export function Photos({ c, visible, picking, onPick, onBack }: AppProps) {
 
   return (
     <>
-      <AppBar title="Photos" onBack={onBack} backLabel="Home" />
+      <AppBar title={t('app.photos')} onBack={onBack} backLabel={t('nav.home')} />
       <div className="scroll">
-        {photos.length === 0 && <p className="empty">No photos.</p>}
+        {photos.length === 0 && <p className="empty">{t('photos.empty')}</p>}
         <div className="photo-grid">
           {photos.map((p) => (
             <EvidenceItem key={p.id} id={p.id} picking={picking} onPick={onPick} onOpen={() => setOpen(p.id)} label={p.caption}>

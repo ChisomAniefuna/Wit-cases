@@ -25,6 +25,15 @@ npm run build    # production build + per-case link-preview pages in dist/case/<
 3. Add a 1200x630 preview image at `public/og/case-N.png`. Copy `og-src/case-1.html`, change the number, title and hook, then render it with Chrome:
    `"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --hide-scrollbars --force-device-scale-factor=1 --window-size=1200,630 --virtual-time-budget=2000 --screenshot="$PWD/public/og/case-N.png" "file://$PWD/og-src/case-N.html"`
 4. `npm test` must pass: the validator checks every id and reference, and the content test plays every chat branch and solves every puzzle.
+5. Translate it: write `src/cases/i18n/case-N.es.json`, `.fr.json`, `.pt.json` and `.de.json`. The keys come from `caseStrings()` in `src/i18n/caseText.ts`. `npm test` fails until every file has every key.
+
+## Languages
+
+The game runs in English, Spanish, French, Portuguese (Brazil) and German. The player picks a language on the landing page or the case list; the first visit follows the browser's language.
+
+- Menus and buttons: `src/i18n/en.ts` holds the English text. `es.ts`, `fr.ts`, `pt.ts` and `de.ts` must have exactly the same keys, or TypeScript and the tests fail.
+- Case stories: `src/cases/i18n/case-N.<lang>.json`. Names, brands, money and ids stay the same in every language.
+- The translations were written without a native speaker. Have each language checked by one before launch.
 
 ## Going live (Victoria)
 

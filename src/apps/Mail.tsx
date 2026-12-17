@@ -4,11 +4,12 @@ import { AppBar } from '../ui/AppBar';
 import { byNewest, formatDateTime } from '../lib/format';
 import { EvidenceItem } from './EvidenceItem';
 import type { AppProps } from './types';
+import { t, type UiKey } from '../i18n';
 
-const FOLDERS: { id: MailT['folder']; label: string }[] = [
-  { id: 'inbox', label: 'Inbox' },
-  { id: 'sent', label: 'Sent' },
-  { id: 'archive', label: 'Archive' },
+const FOLDERS: { id: MailT['folder']; label: UiKey }[] = [
+  { id: 'inbox', label: 'mail.inbox' },
+  { id: 'sent', label: 'mail.sent' },
+  { id: 'archive', label: 'mail.archive' },
 ];
 
 export function Mail({ c, visible, picking, onPick, onBack }: AppProps) {
@@ -22,12 +23,12 @@ export function Mail({ c, visible, picking, onPick, onBack }: AppProps) {
   if (current) {
     return (
       <>
-        <AppBar title={FOLDERS.find((f) => f.id === current.folder)!.label} onBack={() => setOpen(null)} backLabel="Mail" />
+        <AppBar title={t(FOLDERS.find((f) => f.id === current.folder)!.label)} onBack={() => setOpen(null)} backLabel={t('app.mail')} />
         <div className="scroll">
           <EvidenceItem id={current.id} picking={picking} onPick={onPick}>
             <div className="mail-view">
               <h3>{current.subject}</h3>
-              <div className="hdr">From: {current.from}<br />To: {current.to}<br />{formatDateTime(current.at, c)}</div>
+              <div className="hdr">{t('mail.from', { who: current.from })}<br />{t('mail.to', { who: current.to })}<br />{formatDateTime(current.at, c)}</div>
               <div className="body">{current.body}</div>
             </div>
           </EvidenceItem>
@@ -38,19 +39,19 @@ export function Mail({ c, visible, picking, onPick, onBack }: AppProps) {
 
   return (
     <>
-      <AppBar title="Mail" onBack={onBack} backLabel="Home" />
+      <AppBar title={t('app.mail')} onBack={onBack} backLabel={t('nav.home')} />
       <div className="tabs" role="tablist">
         {folders.map((f) => (
-          <button key={f.id} role="tab" aria-selected={folder === f.id} onClick={() => setFolder(f.id)}>{f.label}</button>
+          <button key={f.id} role="tab" aria-selected={folder === f.id} onClick={() => setFolder(f.id)}>{t(f.label)}</button>
         ))}
       </div>
       <div className="scroll">
-        {mails.length === 0 && <p className="empty">Nothing here.</p>}
+        {mails.length === 0 && <p className="empty">{t('mail.empty')}</p>}
         {mails.map((m) => (
           <EvidenceItem key={m.id} id={m.id} picking={picking} onPick={onPick} onOpen={() => setOpen(m.id)}>
             <div className="row">
               <div className="main">
-                <div className="title">{m.folder === 'sent' ? `To: ${m.to}` : m.from}</div>
+                <div className="title">{m.folder === 'sent' ? t('mail.to', { who: m.to }) : m.from}</div>
                 <div className="sub" style={{ color: 'var(--ink)' }}>{m.subject}</div>
                 <div className="sub">{m.body}</div>
               </div>

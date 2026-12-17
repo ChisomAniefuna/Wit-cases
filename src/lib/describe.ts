@@ -1,28 +1,29 @@
 import type { CaseFile, ItemId } from '../cases/types';
 import { formatDateTime, formatMoney } from './format';
+import { t } from '../i18n';
 
-const DIR = { in: 'incoming', out: 'outgoing', missed: 'missed' } as const;
+const DIR = { in: 'desc.callIn', out: 'desc.callOut', missed: 'desc.callMissed' } as const;
 
 /** A short human description of any piece of evidence, for attached proof and missed clues. */
 export function describeItem(c: CaseFile, id: ItemId): string {
-  const name = (pid: string) => (pid === 'me' ? c.victim.name : c.people.find((p) => p.id === pid)?.name ?? 'Unknown');
+  const name = (pid: string) => (pid === 'me' ? c.victim.name : c.people.find((p) => p.id === pid)?.name ?? t('unknown'));
   const p = c.phone;
   const person = c.people.find((x) => x.id === id);
-  if (person) return `Contact: ${person.name} (${person.relation})`;
-  for (const t of p.threads) {
-    if (t.id === id) return `Messages with ${name(t.personId)}`;
-    const m = t.messages.find((x) => x.id === id);
-    if (m) return `Message from ${name(m.from)}, ${formatDateTime(m.at, c)}: "${m.text}"`;
+  if (person) return t('desc.contact', { name: person.name, relation: person.relation });
+  for (const th of p.threads) {
+    if (th.id === id) return t('desc.thread', { name: name(th.personId) });
+    const m = th.messages.find((x) => x.id === id);
+    if (m) return t('desc.message', { name: name(m.from), when: formatDateTime(m.at, c), text: m.text });
   }
   const photo = p.photos.find((x) => x.id === id);
-  if (photo) return `Photo: ${photo.caption}, ${formatDateTime(photo.at, c)}, ${photo.place}`;
+  if (photo) return t('desc.photo', { caption: photo.caption, when: formatDateTime(photo.at, c), place: photo.place });
   const call = p.calls.find((x) => x.id === id);
-  if (call) return `Call: ${name(call.personId)}, ${DIR[call.direction]}, ${formatDateTime(call.at, c)}`;
+  if (call) return t('desc.call', { name: name(call.personId), dir: t(DIR[call.direction]), when: formatDateTime(call.at, c) });
   const txn = p.bank.txns.find((x) => x.id === id);
-  if (txn) return `Payment: ${txn.counterparty}, ${formatMoney(txn.amount, c)}, ${formatDateTime(txn.at, c)}`;
+  if (txn) return t('desc.payment', { who: txn.counterparty, amount: formatMoney(txn.amount, c), when: formatDateTime(txn.at, c) });
   const mail = p.mail.find((x) => x.id === id);
-  if (mail) return `Email: "${mail.subject}", ${formatDateTime(mail.at, c)}`;
+  if (mail) return t('desc.email', { subject: mail.subject, when: formatDateTime(mail.at, c) });
   const ev = p.calendar.find((x) => x.id === id);
-  if (ev) return `Calendar: ${ev.title}, ${formatDateTime(ev.start, c)}`;
+  if (ev) return t('desc.calendar', { title: ev.title, when: formatDateTime(ev.start, c) });
   return id;
 }

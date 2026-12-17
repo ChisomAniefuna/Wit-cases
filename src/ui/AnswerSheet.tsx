@@ -1,6 +1,7 @@
 import type { CaseFile, ItemId, Puzzle } from '../cases/types';
 import { canSkip, nextMaxPoints, type AttemptResult, type PuzzleState } from '../game/scoring';
 import { describeItem } from '../lib/describe';
+import { t } from '../i18n';
 
 export interface Draft { puzzleId: string; answer?: string; proof?: ItemId; result?: AttemptResult; points?: number }
 
@@ -25,56 +26,56 @@ export function AnswerSheet({ c, puzzle, index, state, draft, statements, onAnsw
 
   return (
     <div className="sheet-backdrop" onClick={(e) => e.target === e.currentTarget && onClose()}>
-      <div className="sheet" role="dialog" aria-label={`Puzzle ${index + 1}`}>
+      <div className="sheet" role="dialog" aria-label={t('sheet.puzzle', { n: index + 1 })}>
         <div className="grab" />
-        <h3>{isLie ? 'Catch the lie' : `Puzzle ${index + 1}`}</h3>
+        <h3>{isLie ? t('sheet.lie') : t('sheet.puzzle', { n: index + 1 })}</h3>
         <p className="prompt">{puzzle.prompt}</p>
 
         {draft.result && draft.result !== 'wrong' ? (
           <>
             <div className="feedback good">
-              {draft.result === 'full' ? 'Correct, and your proof holds.' : 'Right answer, but that proof does not prove it.'} +{draft.points}
-              {isLie && <><br />The witness has been told. Check your chat.</>}
+              {draft.result === 'full' ? t('sheet.full') : t('sheet.half')} +{draft.points}
+              {isLie && <><br />{t('sheet.toldWitness')}</>}
             </div>
-            <div className="actions"><button className="btn block" onClick={onClose}>Done</button></div>
+            <div className="actions"><button className="btn block" onClick={onClose}>{t('sheet.done')}</button></div>
           </>
         ) : solved ? (
           <>
-            <div className="feedback good">{state.status === 'skipped' ? 'Skipped.' : `Solved. +${state.points}`}</div>
-            <div className="actions"><button className="btn block" onClick={onClose}>Done</button></div>
+            <div className="feedback good">{state.status === 'skipped' ? t('sheet.skippedDone') : t('sheet.solved', { n: state.points })}</div>
+            <div className="actions"><button className="btn block" onClick={onClose}>{t('sheet.done')}</button></div>
           </>
         ) : (
           <>
-            <div className="step">{isLie ? '1. The false statement' : '1. Your answer'}</div>
+            <div className="step">{isLie ? t('sheet.stepLie') : t('sheet.stepAnswer')}</div>
             {isLie && (statements.length
               ? statements.map((s) => (
                 <button key={s.statementId} className="choice" aria-pressed={draft.answer === s.statementId} onClick={() => onAnswer(s.statementId)}>{s.text}</button>
               ))
-              : <p className="muted">The witness has not said anything you can test yet.</p>)}
+              : <p className="muted">{t('sheet.noStatements')}</p>)}
             {!isLie && !tap && puzzle.options?.map((o) => (
               <button key={o.id} className="choice" aria-pressed={draft.answer === o.id} onClick={() => onAnswer(o.id)}>{o.text}</button>
             ))}
             {tap && (
               <>
                 {draft.answer && <div className="attached">{describeItem(c, draft.answer)}</div>}
-                <button className="btn ghost block" onClick={() => onPick('answer')}>{draft.answer ? 'Change answer' : 'Choose answer'}</button>
+                <button className="btn ghost block" onClick={() => onPick('answer')}>{draft.answer ? t('sheet.changeAnswer') : t('sheet.chooseAnswer')}</button>
               </>
             )}
 
-            <div className="step">2. Your proof</div>
+            <div className="step">{t('sheet.stepProof')}</div>
             {draft.proof && <div className="attached">{describeItem(c, draft.proof)}</div>}
-            <button className="btn ghost block" onClick={() => onPick('proof')}>{draft.proof ? 'Change proof' : 'Attach proof'}</button>
+            <button className="btn ghost block" onClick={() => onPick('proof')}>{draft.proof ? t('sheet.changeProof') : t('sheet.attachProof')}</button>
 
             {draft.result === 'wrong' && (
-              <div className="feedback wrong">Not quite. Try again. Your next attempt is worth up to {nextMaxPoints(state)} points.</div>
+              <div className="feedback wrong">{t('sheet.wrong', { n: nextMaxPoints(state) })}</div>
             )}
             <div className="actions">
-              <button className="btn red block" disabled={!draft.answer || !draft.proof} onClick={onSubmit}>Submit</button>
-              {canSkip(state) && <button className="btn ghost block" onClick={onSkip}>Skip for 0</button>}
-              <button className="btn ghost block" onClick={onClose}>Close</button>
+              <button className="btn red block" disabled={!draft.answer || !draft.proof} onClick={onSubmit}>{t('sheet.submit')}</button>
+              {canSkip(state) && <button className="btn ghost block" onClick={onSkip}>{t('sheet.skip')}</button>}
+              <button className="btn ghost block" onClick={onClose}>{t('sheet.close')}</button>
             </div>
             <p className="muted" style={{ fontSize: 12, marginTop: 10 }}>
-              Up to {nextMaxPoints(state)} points. Wrong answers lower what this puzzle is worth.
+              {t('sheet.upTo', { n: nextMaxPoints(state) })}
             </p>
           </>
         )}

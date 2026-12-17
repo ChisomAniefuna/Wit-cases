@@ -4,6 +4,7 @@ import type { CaseRun } from '../game/progress';
 import { caseScore, cleanCount } from '../game/scoring';
 import { track } from '../lib/analytics';
 import { formatDuration } from '../lib/format';
+import { t } from '../i18n';
 import {
   compareEntries, loadBoard, loadNickname, loadPosted, postResult, type BoardEntry,
 } from '../lib/leaderboard';
@@ -47,42 +48,42 @@ export function Leaderboard({ c, run, deps }: { c: CaseFile; run: CaseRun; deps?
 
   return (
     <section className="board" aria-labelledby="board-title">
-      <h2 id="board-title">Leaderboard</h2>
-      <p className="muted">Ranked by answers you got right first time, then by the time you spent on the case.</p>
+      <h2 id="board-title">{t('lb.title')}</h2>
+      <p className="muted">{t('lb.explain')}</p>
 
       <div className="board-run">
-        <div><span className="board-num" data-testid="run-clean">{clean} of {c.puzzles.length}</span><span className="muted">clean answers</span></div>
-        <div><span className="board-num" data-testid="run-time">{formatDuration(timeSec) || '0s'}</span><span className="muted">on the case</span></div>
+        <div><span className="board-num" data-testid="run-clean">{t('lb.cleanOf', { n: clean, total: c.puzzles.length })}</span><span className="muted">{t('lb.cleanLabel')}</span></div>
+        <div><span className="board-num" data-testid="run-time">{formatDuration(timeSec) || '0s'}</span><span className="muted">{t('lb.timeLabel')}</span></div>
       </div>
 
       {canPost && (
         <form className="board-form" onSubmit={submit}>
-          <label htmlFor="board-nick">Nickname</label>
+          <label htmlFor="board-nick">{t('lb.nickname')}</label>
           <div className="board-form-row">
             <input id="board-nick" value={nickname} maxLength={20} autoComplete="nickname" onChange={(e) => { setNickname(e.target.value); setStatus('idle'); }} />
-            <button className="btn red" type="submit" disabled={status === 'sending' || !nickname.trim()}>Post to the leaderboard</button>
+            <button className="btn red" type="submit" disabled={status === 'sending' || !nickname.trim()}>{t('lb.post')}</button>
           </div>
-          <p className="muted small">Your nickname is shown to everyone. Don't use your real name.</p>
-          {status === 'invalid' && <div role="alert" className="feedback wrong">Use 2 to 20 letters, numbers, spaces, dots, dashes or underscores.</div>}
-          {status === 'error' && <div role="alert" className="feedback wrong">Could not post. Check your connection and try again.</div>}
+          <p className="muted small">{t('lb.public')}</p>
+          {status === 'invalid' && <div role="alert" className="feedback wrong">{t('lb.invalid')}</div>}
+          {status === 'error' && <div role="alert" className="feedback wrong">{t('lb.error')}</div>}
         </form>
       )}
       {posted && (
-        <p className="feedback good">Posted as {posted.nickname}.{myIndex >= 0 ? ` You are number ${myIndex + 1}.` : ''}</p>
+        <p className="feedback good">{t('lb.posted', { name: posted.nickname })}{myIndex >= 0 ? t('lb.rank', { n: myIndex + 1 }) : ''}</p>
       )}
       {!posted && run.ranked !== true && (
-        <p className="muted">Only your first time through a case goes on the leaderboard.</p>
+        <p className="muted">{t('lb.replay')}</p>
       )}
 
-      {board === 'loading' && <p className="muted">Loading the leaderboard.</p>}
-      {board === null && <p className="muted">The leaderboard isn't available right now.</p>}
-      {Array.isArray(board) && board.length === 0 && <p className="muted">No one has posted yet. Be the first.</p>}
+      {board === 'loading' && <p className="muted">{t('lb.loading')}</p>}
+      {board === null && <p className="muted">{t('lb.unavailable')}</p>}
+      {Array.isArray(board) && board.length === 0 && <p className="muted">{t('lb.empty')}</p>}
       {rows.length > 0 && (
         <ol className="board-list">
           {[...rows].sort(compareEntries).map((r, i) => (
             <li key={`${r.nickname}-${r.timeSec}-${i}`} data-testid="board-row" className={i === myIndex ? 'mine' : undefined}>
               <span className="board-rank">{i + 1}</span>
-              <span className="board-name">{r.nickname}{i === myIndex ? ' (you)' : ''}</span>
+              <span className="board-name">{r.nickname}{i === myIndex ? t('lb.you') : ''}</span>
               <span className="board-clean">{r.clean}/{c.puzzles.length}</span>
               <span className="board-time">{formatDuration(r.timeSec)}</span>
             </li>
