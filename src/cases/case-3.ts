@@ -167,6 +167,15 @@ export const case3: CaseFile = {
       { id: 'mail-strata', from: 'manager@northshorestrata.example', to: MIA, subject: 'Noise complaint, New Year\'s Eve', body: 'Dear resident,\n\nA noise complaint was lodged by Unit 4B at 22:48. A reminder that the top deck closes at 10pm and is not to be used for gatherings.\n\nNorthshore Strata', at: '2026-12-31T22:52:00', folder: 'inbox' },
     ],
 
+    searches: [
+      { id: 'srch-mt-1218a', query: 'Harbour Light Prize 2026 winner', at: '2026-12-18T23:20:00' },
+      { id: 'srch-mt-1219a', query: 'how to prove a photo is yours raw file metadata', at: '2026-12-19T00:35:00' },
+      { id: 'srch-mt-1219b', query: 'photo competition entered under someone else\'s name', at: '2026-12-19T01:10:00' },
+      { id: 'srch-mt-1219c', query: 'Harbour Light Prize director contact', at: '2026-12-19T08:40:00' },
+      { id: 'srch-mt-1222', query: 'flatmate owes three months rent what are my rights nsw', at: '2026-12-22T21:30:00' },
+      { id: 'srch-mt-1231a', query: 'nye fireworks start time sydney', at: '2026-12-31T20:15:00' },
+      { id: 'srch-mt-1231b', query: 'phone camera settings for fireworks', at: '2026-12-31T23:56:00' },
+    ],
     calendar: [
       { id: 'cal-wattle-1212', title: 'Wedding shoot, Wattle & Co', start: '2026-12-12T13:00:00', end: '2026-12-12T21:00:00', place: 'Watsons Bay' },
       { id: 'cal-nye', title: 'NYE on the roof', start: '2026-12-31T19:00:00', end: '2027-01-01T01:00:00', place: 'Main rooftop, Kirribilli' },

@@ -179,6 +179,16 @@ export const case2: CaseFile = {
       { id: 'mail-drinks', from: 'hello@northsideliquor.example', to: CB, subject: 'Your order is on its way', body: 'Your order of sparkling cider, red wine and club soda left our store at 4:30 PM.', at: '2026-12-24T16:31:00', folder: 'inbox' },
     ],
 
+    searches: [
+      { id: 'srch-cb-1217', query: 'loan in my name that I never signed what to do', at: '2026-12-17T14:20:00' },
+      { id: 'srch-cb-1218', query: 'how to prove a signature is forged', at: '2026-12-18T20:50:00' },
+      { id: 'srch-cb-1219', query: 'bank fraud team forged business loan illinois', at: '2026-12-19T09:30:00' },
+      { id: 'srch-cb-1220', query: 'should I warn my business partner before reporting fraud', at: '2026-12-20T22:40:00' },
+      { id: 'srch-cb-1222', query: 'epinephrine auto injector delivery oak park', at: '2026-12-22T16:05:00' },
+      { id: 'srch-cb-1224', query: 'The Copper Room Chicago', at: '2026-12-24T23:47:00' },
+      { id: 'srch-cb-1225a', query: 'peanut free chili recipe', at: '2026-12-25T10:15:00' },
+      { id: 'srch-cb-1225b', query: 'what time is it in seattle', at: '2026-12-25T12:35:00' },
+    ],
     calendar: [
       { id: 'cal-orders', title: 'Last Christmas orders out', start: '2026-12-22T08:00:00', end: '2026-12-22T16:00:00', place: "Brennan's Kitchen commissary, Pilsen" },
       { id: 'cal-mass', title: "Midnight Mass, St. Brigid's", start: '2026-12-24T23:30:00', end: '2026-12-25T01:00:00', place: "St. Brigid's Parish, Oak Park" },

@@ -191,6 +191,16 @@ export const case1: CaseFile = {
       { id: 'mail-frank', from: 'frank.doyle@quillmail.example', to: ED, subject: 'Happy Christmas from Frank and Maureen', body: 'An e-card for you, since you never put the paper ones up. Love to the whole clan. F & M', at: '2026-12-23T09:00:00', folder: 'inbox' },
     ],
 
+    searches: [
+      { id: 'srch-eh-1218a', query: 'how to see who has logged into a business bank account', at: '2026-12-18T10:05:00' },
+      { id: 'srch-eh-1218b', query: 'son taking money from the family business what to do', at: '2026-12-18T22:40:00' },
+      { id: 'srch-eh-1219', query: 'changing a will to leave out one child UK', at: '2026-12-19T10:20:00' },
+      { id: 'srch-eh-1220', query: 'how long does it take to sign a new will', at: '2026-12-20T16:15:00' },
+      { id: 'srch-eh-1221', query: 'loose cellar step repair cost', at: '2026-12-21T12:30:00' },
+      { id: 'srch-eh-1222', query: 'how to tell your children about a new will', at: '2026-12-22T07:20:00' },
+      { id: 'srch-eh-1224a', query: 'chess openings to surprise a teenager', at: '2026-12-24T15:10:00' },
+      { id: 'srch-eh-1224b', query: 'how to talk to your son about money without shouting', at: '2026-12-24T23:31:00' },
+    ],
     calendar: [
       { id: 'cal-surgery', title: 'Dr Okoye, blood pressure', start: '2026-12-21T09:20:00', end: '2026-12-21T09:40:00', place: 'Ashcombe Surgery' },
       { id: 'cal-grave', title: 'Flowers for Margaret', start: '2026-12-23T11:00:00', end: '2026-12-23T12:00:00', place: "St Mary's churchyard" },
