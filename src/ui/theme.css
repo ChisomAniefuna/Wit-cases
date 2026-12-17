@@ -85,7 +85,8 @@ h1, h2, h3 { margin: 0; font-weight: 650; letter-spacing: -0.01em; }
 .statusbar .icons { display: flex; gap: 6px; align-items: center; }
 .battery { width: 25px; height: 12px; border: 1.5px solid var(--fog); border-radius: 4px; position: relative; padding: 1.5px; }
 .battery::after { content: ''; position: absolute; right: -4px; top: 3px; width: 2px; height: 4px; background: var(--fog); border-radius: 0 1px 1px 0; }
-.battery i { display: block; height: 100%; background: var(--alarm); border-radius: 1.5px; }
+.battery i { display: block; height: 100%; background: var(--screen); border-radius: 1.5px; }
+.battery.low i { background: var(--alarm); }
 .screen { flex: 1; min-height: 0; display: flex; flex-direction: column; position: relative; }
 .scroll { flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; padding-bottom: env(safe-area-inset-bottom); }
 
