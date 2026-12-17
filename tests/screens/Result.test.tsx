@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, beforeEach, beforeAll } from 'vitest';
+import { describe, it, expect, vi, beforeEach, beforeAll, afterEach } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
@@ -8,7 +8,7 @@ vi.mock('../../src/lib/analytics', () => ({ track: (...a: unknown[]) => track(..
 
 import { AppRoutes } from '../../src/App';
 import { shareText } from '../../src/lib/share';
-import { saveProgress, freshRun, loadProgress, type CaseRun } from '../../src/game/progress';
+import { saveProgress, freshRun, loadProgress, type CaseRun, setCaseLocks } from '../../src/game/progress';
 import { timing } from '../../src/ui/timing';
 import { fixtureCase } from '../fixtures/fixtureCase';
 import type { CaseFile } from '../../src/cases/types';
@@ -33,6 +33,10 @@ function seed(finished: boolean, best = 700): CaseRun {
 
 const renderAt = (path: string) =>
   render(<MemoryRouter initialEntries={[path]}><AppRoutes cases={[c1, c2]} today="2026-12-24" /></MemoryRouter>);
+
+// These tests check the locked screens, so they turn the case locks on (players have them off).
+beforeEach(() => setCaseLocks(true));
+afterEach(() => setCaseLocks(false));
 
 describe('shareText', () => {
   it('is the exact spoiler-free string', () => {

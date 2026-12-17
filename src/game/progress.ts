@@ -100,12 +100,22 @@ export function finishRun(p: Progress, caseId: string, score: number): Progress 
 
 export type LockReason = 'not-released' | 'previous-unfinished' | null;
 
+/**
+ * Whether cases wait for their release date and for the previous case to be finished.
+ * Off: every case is open to every player. Set to true to bring the weekly drip back.
+ */
+export const CASE_LOCKS = false;
+let locksOn = CASE_LOCKS;
+/** For tests only: turn the locks on or off. */
+export function setCaseLocks(on: boolean) { locksOn = on; }
+export function caseLocksOn(): boolean { return locksOn; }
+
 // A testing switch: dev builds can open every case (?open=all). Players never see it.
 let openAll = false;
 export function setOpenAll(on: boolean) { openAll = on; }
 
 export function lockReason(c: CaseFile, all: CaseFile[], p: Progress, today: string): LockReason {
-  if (openAll) return null;
+  if (openAll || !locksOn) return null;
   if (today < c.releaseDate) return 'not-released';
   const earlier = all.filter((o) => o.number < c.number).sort((a, b) => b.number - a.number)[0];
   if (earlier && !p.cases[earlier.id]?.finishedOnce) return 'previous-unfinished';

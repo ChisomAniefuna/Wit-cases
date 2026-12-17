@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach, afterEach } from 'vitest';
-import { loadProgress, saveProgress, startRun, finishRun, lockReason, setOpenAll, STORAGE_KEY, emptyProgress, type Progress } from '../../src/game/progress';
+import { loadProgress, saveProgress, startRun, finishRun, lockReason, setOpenAll, setCaseLocks, CASE_LOCKS, STORAGE_KEY, emptyProgress, type Progress } from '../../src/game/progress';
 import { fixtureCase } from '../fixtures/fixtureCase';
 import type { CaseFile } from '../../src/cases/types';
 
@@ -80,7 +80,17 @@ describe('runs', () => {
   });
 });
 
-describe('lockReason', () => {
+describe('every case is open to players', () => {
+  it('locks are off, so unreleased and out-of-order cases are playable', () => {
+    expect(CASE_LOCKS).toBe(false);
+    expect(lockReason(case1, all, empty, '2026-12-01')).toBeNull();
+    expect(lockReason(case3, all, empty, '2026-12-01')).toBeNull();
+  });
+});
+
+describe('lockReason (when locks are turned back on)', () => {
+  beforeEach(() => setCaseLocks(true));
+  afterEach(() => setCaseLocks(CASE_LOCKS));
   it('case 1 released and first is unlocked', () => expect(lockReason(case1, all, empty, '2026-12-23')).toBeNull());
   it('case 1 before release is locked', () => expect(lockReason(case1, all, empty, '2026-12-22')).toBe('not-released'));
   it('case 2 locked until case 1 finishedOnce', () => {
@@ -115,13 +125,14 @@ describe('leaderboard eligibility and time', () => {
 });
 
 describe('open all (testing switch)', () => {
-  afterEach(() => setOpenAll(false));
+  beforeEach(() => setCaseLocks(true));
+  afterEach(() => { setOpenAll(false); setCaseLocks(CASE_LOCKS); });
   it('opens unreleased and out-of-order cases', () => {
     setOpenAll(true);
     expect(lockReason(case1, all, empty, '2026-12-01')).toBeNull();
     expect(lockReason(case2, all, empty, '2026-12-01')).toBeNull();
   });
-  it('is off by default, so players keep the locks', () => {
+  it('is off by default, so locks apply when they are on', () => {
     expect(lockReason(case2, all, empty, '2026-12-24')).toBe('previous-unfinished');
   });
 });

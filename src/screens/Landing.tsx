@@ -1,7 +1,7 @@
 import { lazy, Suspense, useState } from 'react';
 import { Link } from 'react-router-dom';
 import type { CaseFile } from '../cases/types';
-import { loadProgress, lockReason } from '../game/progress';
+import { caseLocksOn, loadProgress, lockReason } from '../game/progress';
 import { track } from '../lib/analytics';
 import { releaseDay, releaseLabel } from '../lib/format';
 import { t } from '../i18n';
@@ -37,7 +37,7 @@ export function Landing({ cases, today }: { cases: CaseFile[]; today: string }) 
   const [pro, setPro] = useState(false);
   const progress = loadProgress();
   const first = cases[0];
-  const launched = first && today >= first.releaseDate;
+  const launched = first && (!caseLocksOn() || today >= first.releaseDate);
   const hero = heroLines(cases);
 
   const openPro = () => {
