@@ -1,5 +1,5 @@
-import { describe, it, expect, beforeEach } from 'vitest';
-import { loadProgress, saveProgress, startRun, finishRun, lockReason, STORAGE_KEY, emptyProgress, type Progress } from '../../src/game/progress';
+import { describe, it, expect, beforeEach, afterEach } from 'vitest';
+import { loadProgress, saveProgress, startRun, finishRun, lockReason, setOpenAll, STORAGE_KEY, emptyProgress, type Progress } from '../../src/game/progress';
 import { fixtureCase } from '../fixtures/fixtureCase';
 import type { CaseFile } from '../../src/cases/types';
 
@@ -111,5 +111,17 @@ describe('leaderboard eligibility and time', () => {
     (p.cases['case-1'].run as unknown as Record<string, unknown>).activeMs = 'lots';
     saveProgress(p);
     expect(loadProgress().cases['case-1'].run!.activeMs).toBe(0);
+  });
+});
+
+describe('open all (testing switch)', () => {
+  afterEach(() => setOpenAll(false));
+  it('opens unreleased and out-of-order cases', () => {
+    setOpenAll(true);
+    expect(lockReason(case1, all, empty, '2026-12-01')).toBeNull();
+    expect(lockReason(case2, all, empty, '2026-12-01')).toBeNull();
+  });
+  it('is off by default, so players keep the locks', () => {
+    expect(lockReason(case2, all, empty, '2026-12-24')).toBe('previous-unfinished');
   });
 });

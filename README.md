@@ -13,6 +13,8 @@ npm run dev
 
 Cases unlock on their release date. To play an unreleased case in dev, open `http://localhost:5173/?today=2026-12-23` (dev builds only; production ignores it).
 
+To open every case at once for testing, whatever the date and whichever cases you have solved, add `?open=all` (for example `http://localhost:5173/cases?open=all`). It lasts until you close the tab; `?open=off` turns it off. Dev builds only; players always keep the locks.
+
 ```bash
 npm test         # full test suite, including a playthrough of every chat path in every case
 npm run build    # production build + per-case link-preview pages in dist/case/<id>/

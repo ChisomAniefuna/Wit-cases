@@ -2,7 +2,7 @@ import { useMemo } from 'react';
 import { Outlet, Route, Routes, useLocation, useParams } from 'react-router-dom';
 import type { CaseFile } from './cases/types';
 import { CASES } from './cases';
-import { loadProgress, lockReason } from './game/progress';
+import { loadProgress, lockReason, setOpenAll } from './game/progress';
 import { todayLocal } from './lib/format';
 import { PhoneFrame } from './ui/PhoneFrame';
 import { CaseSelect, lockLabel } from './screens/CaseSelect';
@@ -38,7 +38,17 @@ function devToday(): string | undefined {
   return sessionStorage.getItem('witness.devToday') ?? undefined;
 }
 
+/** Dev builds accept ?open=all to open every case for testing (both locks), and ?open=off to stop. It lasts for the browser tab. Production ignores it. */
+function devOpenAll(): boolean {
+  if (!import.meta.env.DEV || typeof location === 'undefined') return false;
+  const q = new URLSearchParams(location.search).get('open');
+  if (q === 'all') sessionStorage.setItem('witness.devOpenAll', '1');
+  if (q === 'off') sessionStorage.removeItem('witness.devOpenAll');
+  return sessionStorage.getItem('witness.devOpenAll') === '1';
+}
+
 export function AppRoutes({ cases: source = CASES, today = devToday() ?? todayLocal() }: Props) {
+  setOpenAll(devOpenAll());
   const { lang, texts } = useLang();
   const cases = useMemo(() => source.map((c) => localizeCase(c, texts[c.id], lang)), [source, texts, lang]);
   return (

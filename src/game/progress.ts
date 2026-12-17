@@ -100,7 +100,12 @@ export function finishRun(p: Progress, caseId: string, score: number): Progress 
 
 export type LockReason = 'not-released' | 'previous-unfinished' | null;
 
+// A testing switch: dev builds can open every case (?open=all). Players never see it.
+let openAll = false;
+export function setOpenAll(on: boolean) { openAll = on; }
+
 export function lockReason(c: CaseFile, all: CaseFile[], p: Progress, today: string): LockReason {
+  if (openAll) return null;
   if (today < c.releaseDate) return 'not-released';
   const earlier = all.filter((o) => o.number < c.number).sort((a, b) => b.number - a.number)[0];
   if (earlier && !p.cases[earlier.id]?.finishedOnce) return 'previous-unfinished';
