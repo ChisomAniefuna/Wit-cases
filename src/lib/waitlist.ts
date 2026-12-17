@@ -1,4 +1,5 @@
 import type { ProFeature } from '../ui/ProTeaser';
+import { getDb } from './firebase';
 
 export interface WaitlistEntry { email: string; feature: ProFeature; source: string }
 interface Deps { write?: (e: WaitlistEntry) => Promise<void>; source?: string }
@@ -21,19 +22,8 @@ export function landingSource(search: string = typeof location !== 'undefined' ?
 }
 
 async function firestoreWrite(e: WaitlistEntry): Promise<void> {
-  const env = import.meta.env;
-  if (!env.VITE_FIREBASE_API_KEY || !env.VITE_FIREBASE_PROJECT_ID) throw new Error('Firebase is not configured');
-  const [{ initializeApp, getApps }, { getFirestore, addDoc, collection, serverTimestamp }] = await Promise.all([
-    import('firebase/app'),
-    import('firebase/firestore'),
-  ]);
-  const app = getApps()[0] ?? initializeApp({
-    apiKey: env.VITE_FIREBASE_API_KEY,
-    authDomain: env.VITE_FIREBASE_AUTH_DOMAIN,
-    projectId: env.VITE_FIREBASE_PROJECT_ID,
-    appId: env.VITE_FIREBASE_APP_ID,
-  });
-  await addDoc(collection(getFirestore(app), 'waitlist'), { ...e, createdAt: serverTimestamp() });
+  const [db, { addDoc, collection, serverTimestamp }] = await Promise.all([getDb(), import('firebase/firestore')]);
+  await addDoc(collection(db, 'waitlist'), { ...e, createdAt: serverTimestamp() });
 }
 
 export async function joinWaitlist(email: string, feature: ProFeature, deps: Deps = {}): Promise<'ok' | 'invalid' | 'error'> {

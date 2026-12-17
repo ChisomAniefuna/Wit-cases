@@ -28,6 +28,8 @@ function initial(c: CaseFile): Progress {
 }
 
 export const MAX_TYPED = 280;
+/** Longest single step of playing time we accept; anything bigger is a sleeping device, not play. */
+export const MAX_TIME_STEP_MS = 60_000;
 
 export function chatHasEnded(c: CaseFile, run: CaseRun): boolean {
   return run.chatLog.some((id) => c.chat.nodes.find((n) => n.id === id)?.end);
@@ -102,6 +104,13 @@ export function useCaseRun(c: CaseFile) {
     commit(withRun(ref.current, c, { ...run, puzzles: { ...run.puzzles, [puzzleId]: next } }));
   }, [c, commit]);
 
+  const addTime = useCallback((ms: number) => {
+    if (!(ms > 0) || ms > MAX_TIME_STEP_MS) return;
+    const run = current();
+    if (run.finished) return;
+    commit(withRun(ref.current, c, { ...run, activeMs: (run.activeMs ?? 0) + Math.round(ms) }));
+  }, [c, commit]);
+
   const finish = useCallback(() => {
     const run = current();
     if (run.finished) return;
@@ -125,6 +134,7 @@ export function useCaseRun(c: CaseFile) {
     say,
     answer,
     skipPuzzle,
+    addTime,
     finish,
     restart,
   };

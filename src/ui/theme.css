@@ -287,6 +287,24 @@ h1, h2, h3 { margin: 0; font-weight: 650; letter-spacing: -0.01em; }
 .result .summary { white-space: pre-wrap; font-size: 16px; line-height: 1.55; }
 .result ol { padding-left: 20px; margin: 0; color: var(--fog); }
 .result ol li { margin-bottom: 6px; }
+.board .muted { font-size: 14px; line-height: 1.45; }
+.board-run { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0; }
+.board-run > div { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; display: flex; flex-direction: column; gap: 2px; }
+.board-num { font-family: var(--display); font-weight: 800; font-size: 30px; line-height: 1; color: var(--screen); font-variant-numeric: tabular-nums; }
+.board-form { margin: 4px 0 10px; }
+.board-form label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+.board-form-row { display: flex; gap: 8px; flex-wrap: wrap; }
+.board-form-row input { flex: 1 1 160px; min-width: 0; background: var(--surface-2); color: var(--screen); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; font: inherit; font-size: 16px; }
+.board-form-row input:focus-visible { outline: 2px solid var(--amber); outline-offset: 1px; }
+.board-form .small { font-size: 13px; margin-top: 6px; }
+.result ol.board-list { list-style: none; padding: 0; margin: 10px 0 0; color: var(--screen); border-top: 1px solid var(--line); }
+.result ol.board-list li { display: grid; grid-template-columns: 2.2em 1fr auto auto; gap: 12px; align-items: baseline; padding: 10px 4px; margin: 0; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+.board-rank { font-family: var(--display); font-weight: 800; font-size: 20px; color: var(--fog); }
+.board-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.board-clean { color: var(--amber); font-weight: 650; }
+.board-time { color: var(--fog); min-width: 5.5em; text-align: right; }
+.result ol.board-list li.mine { background: rgba(240, 163, 58, 0.1); border-radius: 10px; }
+.result ol.board-list li.mine .board-rank { color: var(--amber); }
 .result .missed { color: var(--fog); font-size: 14px; }
 .result .missed li { margin-bottom: 8px; }
 .result .actions { display: flex; flex-direction: column; gap: 10px; margin-top: 30px; }

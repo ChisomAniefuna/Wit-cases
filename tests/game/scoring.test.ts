@@ -43,3 +43,16 @@ describe('scoring', () => {
     expect(MAX_CASE_SCORE).toBe(1000);
   });
 });
+
+describe('cleanCount', () => {
+  it('counts only puzzles solved on the first try with the right proof', async () => {
+    const { cleanCount } = await import('../../src/game/scoring');
+    expect(cleanCount({
+      a: { attempts: 1, points: 100, status: 'solved' },
+      b: { attempts: 1, points: 50, status: 'solved' },
+      c: { attempts: 2, points: 50, status: 'solved' },
+      d: { attempts: 3, points: 0, status: 'skipped' },
+      e: { attempts: 0, points: 0, status: 'open' },
+    })).toBe(1);
+  });
+});

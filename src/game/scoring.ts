@@ -39,6 +39,11 @@ export function skip(s: PuzzleState): PuzzleState {
   return canSkip(s) ? { ...s, points: 0, status: 'skipped' } : s;
 }
 
+/** Puzzles solved on the first try with the right proof: what the leaderboard ranks first. */
+export function cleanCount(states: Record<string, PuzzleState>): number {
+  return Object.values(states).filter((s) => s.status === 'solved' && s.attempts === 1 && s.points === POINTS_PER_PUZZLE).length;
+}
+
 export function caseScore(states: Record<string, PuzzleState>): number {
   return Object.values(states).reduce((sum, s) => sum + s.points, 0);
 }

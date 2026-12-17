@@ -8,6 +8,7 @@ import { track } from '../lib/analytics';
 import { describeItem } from '../lib/describe';
 import { releaseLabel } from '../lib/format';
 import { shareResult } from '../lib/share';
+import { Leaderboard } from '../ui/Leaderboard';
 
 export function Result({ c, cases, today }: { c: CaseFile; cases: CaseFile[]; today: string }) {
   const navigate = useNavigate();
@@ -41,6 +42,8 @@ export function Result({ c, cases, today }: { c: CaseFile; cases: CaseFile[]; to
         <h1 style={{ fontSize: 26, marginTop: 4 }}>{c.title}</h1>
         <div className="big-score" data-testid="result-score">{score}</div>
         <div className="muted">out of {MAX_CASE_SCORE}. Your best is {Math.max(entry.bestScore, score)}.</div>
+
+        <Leaderboard c={c} run={run} />
 
         <h2>What really happened</h2>
         <p className="summary">{c.reveal.summary}</p>

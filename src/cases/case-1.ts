@@ -2,7 +2,7 @@ import type { CaseFile } from './types';
 
 /**
  * Case 1: Silent Night at Holloway House.
- * England, Christmas Eve 2026. Witness role: protecting (Clara shields her brother).
+ * England, United Kingdom, Christmas Eve 2026. Witness role: protecting (Clara shields her brother).
  * Truth: Rupert Hale pushed his father down the cellar steps at about 23:40 so he would die
  * before signing a new will that cut Rupert out.
  */
@@ -18,7 +18,7 @@ export const case1: CaseFile = {
   title: 'Silent Night at Holloway House',
   hook: 'The family came home for Christmas. By morning, Edmund Hale was dead at the foot of the cellar steps.',
   releaseDate: '2026-12-23',
-  setting: { country: 'England', locale: 'en-GB', currency: 'GBP' },
+  setting: { country: 'United Kingdom', locale: 'en-GB', currency: 'GBP' },
   answerMode: 'options',
   witness: { personId: 'per-clara', role: 'protecting' },
   victim: { name: 'Edmund Hale', phoneOwnerLabel: "Edmund's phone" },

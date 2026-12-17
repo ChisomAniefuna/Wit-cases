@@ -12,6 +12,24 @@ service cloud.firestore {
         && request.resource.data.createdAt == request.time;
       allow read, update, delete: if false;
     }
+    match /leaderboard/{id} {
+      // Public, nickname-only results. Values are checked here as well as in the game.
+      allow create: if request.resource.data.keys().hasOnly(['caseId', 'nickname', 'clean', 'score', 'timeSec', 'createdAt'])
+        && request.resource.data.keys().hasAll(['caseId', 'nickname', 'clean', 'score', 'timeSec', 'createdAt'])
+        && request.resource.data.caseId is string
+        && request.resource.data.caseId.matches('^case-[0-9]{1,2}$')
+        && request.resource.data.nickname is string
+        && request.resource.data.nickname.matches('^[\\p{L}\\p{N}_. -]{2,20}$')
+        && request.resource.data.clean is int
+        && request.resource.data.clean >= 0 && request.resource.data.clean <= 10
+        && request.resource.data.score is int
+        && request.resource.data.score <= 1000 && request.resource.data.score >= request.resource.data.clean * 100
+        && request.resource.data.timeSec is int
+        && request.resource.data.timeSec >= 60 && request.resource.data.timeSec <= 604800
+        && request.resource.data.createdAt == request.time;
+      allow get, list: if true;
+      allow update, delete: if false;
+    }
     match /{document=**} {
       allow read, write: if false;
     }

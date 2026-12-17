@@ -108,4 +108,12 @@ describe('Result', () => {
     expect(await screen.findByTestId('result-screen')).toBeInTheDocument();
     expect(track.mock.calls.filter((x) => x[0] === 'case_finished')).toEqual([['case_finished', { case_id: 'case-1', score: 850 }]]);
   });
+
+  it('shows the leaderboard section with this run', async () => {
+    seed(true);
+    renderAt('/case/case-1/result');
+    expect(screen.getByRole('heading', { name: 'Leaderboard' })).toBeInTheDocument();
+    expect(screen.getByTestId('run-clean')).toHaveTextContent('8 of 10');
+    expect(await screen.findByText("The leaderboard isn't available right now.")).toBeInTheDocument();
+  });
 });

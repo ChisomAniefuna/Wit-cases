@@ -4,6 +4,8 @@ import { freshPuzzle, type PuzzleState } from './scoring';
 export interface CaseRun {
   chatNodeId: string; chatLog: string[]; puzzles: Record<string, PuzzleState>; caughtLies: string[]; finished: boolean;
   typed?: Record<string, string>; // player node id -> what the player typed instead of the preset reply
+  activeMs?: number; // time spent with the case open on screen
+  ranked?: boolean; // set when the run finishes: true only for the first time the case is closed
 }
 export interface CaseProgress { bestScore: number; finishedOnce: boolean; run: CaseRun | null }
 export interface Progress { version: 1; cases: Record<string, CaseProgress> }
@@ -43,7 +45,7 @@ export function loadProgress(storage: Storage | undefined = defaultStorage()): P
       cases[id] = {
         bestScore: typeof entry.bestScore === 'number' ? entry.bestScore : 0,
         finishedOnce: entry.finishedOnce === true,
-        run: isRun(entry.run) ? cleanTyped(entry.run) : null,
+        run: isRun(entry.run) ? cleanRun(entry.run) : null,
       };
     }
     return { version: 1, cases };
@@ -52,10 +54,15 @@ export function loadProgress(storage: Storage | undefined = defaultStorage()): P
   }
 }
 
-function cleanTyped(run: CaseRun): CaseRun {
-  if (run.typed === undefined) return run;
-  const ok = isObj(run.typed) && Object.values(run.typed).every((v) => typeof v === 'string');
-  return { ...run, typed: ok ? run.typed : {} };
+function cleanRun(run: CaseRun): CaseRun {
+  let out = run;
+  if (run.typed !== undefined) {
+    const ok = isObj(run.typed) && Object.values(run.typed).every((v) => typeof v === 'string');
+    out = { ...out, typed: ok ? run.typed : {} };
+  }
+  if (run.activeMs !== undefined && !(typeof run.activeMs === 'number' && Number.isFinite(run.activeMs) && run.activeMs >= 0)) out = { ...out, activeMs: 0 };
+  if (run.ranked !== undefined && typeof run.ranked !== 'boolean') out = { ...out, ranked: false };
+  return out;
 }
 
 export function saveProgress(p: Progress, storage: Storage | undefined = defaultStorage()): void {
@@ -86,7 +93,7 @@ export function finishRun(p: Progress, caseId: string, score: number): Progress 
     ...p,
     cases: {
       ...p.cases,
-      [caseId]: { bestScore: Math.max(e.bestScore, score), finishedOnce: true, run: e.run ? { ...e.run, finished: true } : null },
+      [caseId]: { bestScore: Math.max(e.bestScore, score), finishedOnce: true, run: e.run ? { ...e.run, finished: true, ranked: !e.finishedOnce } : null },
     },
   };
 }

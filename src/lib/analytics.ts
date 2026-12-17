@@ -1,4 +1,4 @@
-export type EventName = 'case_opened' | 'chat_finished' | 'puzzle_answered' | 'lie_caught' | 'case_finished' | 'pro_feature_tapped' | 'waitlist_joined' | 'result_shared';
+export type EventName = 'case_opened' | 'chat_finished' | 'puzzle_answered' | 'lie_caught' | 'case_finished' | 'pro_feature_tapped' | 'waitlist_joined' | 'result_shared' | 'leaderboard_posted';
 type Props = Record<string, string | number | boolean>;
 type Capture = (name: EventName, props?: Props) => void;
 

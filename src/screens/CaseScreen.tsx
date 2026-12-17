@@ -3,6 +3,7 @@ import { Navigate, useNavigate } from 'react-router-dom';
 import type { CaseFile, ItemId } from '../cases/types';
 import { statementsInLog } from '../game/chat';
 import { useCaseRun } from '../game/useCaseRun';
+import { useActiveClock } from '../game/activeClock';
 import { applyAttempt } from '../game/scoring';
 import { track } from '../lib/analytics';
 import { timing } from '../ui/timing';
@@ -35,6 +36,7 @@ export function CaseScreen({ c }: { c: CaseFile }) {
   const [pro, setPro] = useState<ProFeature | null>(null);
 
   useEffect(() => { track('case_opened', { case_id: c.id }); }, [c.id]);
+  useActiveClock(!api.run.finished, api.addTime);
 
   if (api.run.finished) return <Navigate to={`/case/${c.id}/result`} replace />;
 

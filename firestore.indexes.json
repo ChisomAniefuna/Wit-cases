@@ -1,0 +1,14 @@
+{
+  "indexes": [
+    {
+      "collectionGroup": "leaderboard",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "caseId", "order": "ASCENDING" },
+        { "fieldPath": "clean", "order": "DESCENDING" },
+        { "fieldPath": "timeSec", "order": "ASCENDING" }
+      ]
+    }
+  ],
+  "fieldOverrides": []
+}

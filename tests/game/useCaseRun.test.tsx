@@ -121,4 +121,14 @@ describe('useCaseRun', () => {
     expect(second.result.current.score).toBe(0);
     expect(loadProgress().cases.fixture.bestScore).toBe(100);
   });
+
+  it('addTime adds active playing time and ignores bad or huge steps', () => {
+    localStorage.clear();
+    const { result } = renderHook(() => useCaseRun(c));
+    act(() => result.current.addTime(4000));
+    act(() => result.current.addTime(-50));
+    act(() => result.current.addTime(10 * 60 * 1000));
+    expect(result.current.run.activeMs).toBe(4000);
+    expect(loadProgress().cases.fixture.run!.activeMs).toBe(4000);
+  });
 });

@@ -29,7 +29,7 @@ npm run build    # production build + per-case link-preview pages in dist/case/<
 ## Going live (Victoria)
 
 1. Create a GitHub repo and push this folder to `main`.
-2. Create a Firebase project with Hosting and Firestore. Put its id in `.firebaserc`. Deploy `firestore.rules`.
+2. Create a Firebase project with Hosting and Firestore. Put its id in `.firebaserc`. Deploy the rules and the leaderboard index with `firebase deploy --only firestore` (it reads `firestore.rules` and `firestore.indexes.json`).
 3. Create a PostHog project.
 4. Add GitHub secrets: `FIREBASE_SERVICE_ACCOUNT`, `VITE_POSTHOG_KEY`, `VITE_POSTHOG_HOST`, `VITE_FIREBASE_API_KEY`, `VITE_FIREBASE_AUTH_DOMAIN`, `VITE_FIREBASE_PROJECT_ID`, `VITE_FIREBASE_APP_ID`. Add a repository variable `SITE_URL` (for example `https://witness.example`).
 5. Push to `main`. The workflow tests, builds and deploys.

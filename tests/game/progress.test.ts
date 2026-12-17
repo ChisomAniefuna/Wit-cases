@@ -91,3 +91,25 @@ describe('lockReason', () => {
     expect(lockReason(case3, all, finished('case-1', 'case-2'), '2026-12-30')).toBeNull());
   it('release date beats previous-unfinished', () => expect(lockReason(case3, all, empty, '2026-12-29')).toBe('not-released'));
 });
+
+describe('leaderboard eligibility and time', () => {
+  beforeEach(() => localStorage.clear());
+  it('the first finish of a case is ranked', () => {
+    const p = finishRun(startRun(emptyProgress(), case1), 'case-1', 500);
+    expect(p.cases['case-1'].run!.ranked).toBe(true);
+  });
+  it('a replay after the case was closed once is not ranked', () => {
+    let p = finishRun(startRun(emptyProgress(), case1), 'case-1', 500);
+    p = finishRun(startRun(p, case1), 'case-1', 900);
+    expect(p.cases['case-1'].run!.ranked).toBe(false);
+  });
+  it('keeps a saved activeMs and drops a broken one', () => {
+    const p = startRun(emptyProgress(), case1);
+    p.cases['case-1'].run!.activeMs = 65000;
+    saveProgress(p);
+    expect(loadProgress().cases['case-1'].run!.activeMs).toBe(65000);
+    (p.cases['case-1'].run as unknown as Record<string, unknown>).activeMs = 'lots';
+    saveProgress(p);
+    expect(loadProgress().cases['case-1'].run!.activeMs).toBe(0);
+  });
+});

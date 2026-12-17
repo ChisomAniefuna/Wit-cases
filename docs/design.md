@@ -137,6 +137,7 @@ Victoria will share the game and run ads across social media. To support that:
 ## 10. Calls Claude made (Victoria to check)
 
 - Each case gets its own country, with a mixed cast. Case 1 (the Christmas will case) is set in England, at the family home.
+- Target markets for the first cases are the four biggest English-speaking audiences for detective games and crime shows: the United Kingdom, the United States, Australia and Canada. Case 1 is the United Kingdom, Case 2 the United States (Chicago), Case 3 Australia (Sydney), Case 4 Canada. Case 5 is not decided yet.
 - Finished cases can be replayed, and the best score is kept.
 - Cases unlock in order: finishing a case unlocks the next released one, so the with-options cases always come first.
 - Photos in each phone are generated or illustrated images of fictional people. No real people.
