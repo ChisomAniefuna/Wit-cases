@@ -62,6 +62,7 @@ export const fr: Dict = {
   'app.scanAria': 'Scanner votre propre pièce (Pro)',
   'app.unread': '{n} non lus',
   'nav.back': 'Retour',
+  'nav.cases': "Dossiers",
   'nav.home': 'Accueil',
   'msg.empty': 'Aucun message.',
   'msg.you': 'Vous : ',

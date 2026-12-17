@@ -94,7 +94,8 @@ export function CaseScreen({ c }: { c: CaseFile }) {
         seenCount={seen}
         onSeen={markSeen}
         onOpenPhone={api.chatEnded && !picking ? () => { track('chat_finished', { case_id: c.id }); goHome(); } : undefined}
-        onBack={api.chatEnded ? goHome : undefined}
+        onBack={api.chatEnded ? goHome : picking ? undefined : () => navigate('/cases')}
+        backLabel={api.chatEnded ? t('nav.home') : t('nav.cases')}
       />
     );
   } else if (view === 'notes' && !picking) {

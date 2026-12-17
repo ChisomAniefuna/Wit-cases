@@ -13,9 +13,11 @@ interface Props {
   onSeen(count: number): void;
   onOpenPhone?: () => void;
   onBack?: () => void;
+  /** Label for the back button. Defaults to Back. */
+  backLabel?: string;
 }
 
-export function WitnessChat({ c, api, typingMs = 600, seenCount, onSeen, onOpenPhone, onBack }: Props) {
+export function WitnessChat({ c, api, typingMs = 600, seenCount, onSeen, onOpenPhone, onBack, backLabel }: Props) {
   const witness = c.people.find((p) => p.id === c.witness.personId)!;
   const nodes = api.run.chatLog.map((id) => c.chat.nodes.find((n) => n.id === id)).filter(Boolean) as ChatNode[];
   const [revealed, setRevealed] = useState(() => Math.min(seenCount, nodes.length));
@@ -55,6 +57,7 @@ export function WitnessChat({ c, api, typingMs = 600, seenCount, onSeen, onOpenP
     <div className="chat">
       <AppBar
         onBack={onBack}
+        backLabel={backLabel}
         title={<span style={{ display: 'flex', alignItems: 'center', gap: 10 }}><Avatar name={witness.name} src={witness.avatar} /><span>{witness.name}</span></span>}
       />
       <div className="chat-log" ref={logRef}>

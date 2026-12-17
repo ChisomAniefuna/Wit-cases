@@ -62,6 +62,7 @@ export const es: Dict = {
   'app.scanAria': 'Escanear tu propia habitación (Pro)',
   'app.unread': '{n} sin leer',
   'nav.back': 'Atrás',
+  'nav.cases': "Casos",
   'nav.home': 'Inicio',
   'msg.empty': 'No hay mensajes.',
   'msg.you': 'Tú: ',

@@ -72,6 +72,7 @@ export const en = {
   'app.scanAria': 'Scan your own room (Pro)',
   'app.unread': '{n} unread',
   'nav.back': 'Back',
+  'nav.cases': "Cases",
   'nav.home': 'Home',
 
   // evidence apps
