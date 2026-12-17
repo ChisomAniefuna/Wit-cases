@@ -22,7 +22,8 @@ npm run build    # production build + per-case link-preview pages in dist/case/<
 
 1. Write `src/cases/case-N.ts` (see `case-1.ts`) and put its images in `public/cases/case-N/`.
 2. Register it in `src/cases/index.ts`.
-3. Add a 1200x630 preview image at `public/og/case-N.png`.
+3. Add a 1200x630 preview image at `public/og/case-N.png`. Copy `og-src/case-1.html`, change the number, title and hook, then render it with Chrome:
+   `"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --hide-scrollbars --force-device-scale-factor=1 --window-size=1200,630 --virtual-time-budget=2000 --screenshot="$PWD/public/og/case-N.png" "file://$PWD/og-src/case-N.html"`
 4. `npm test` must pass: the validator checks every id and reference, and the content test plays every chat branch and solves every puzzle.
 
 ## Going live (Victoria)
