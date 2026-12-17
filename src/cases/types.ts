@@ -8,6 +8,13 @@ export interface Photo { id: ItemId; src: string; caption: string; at: string; p
 export interface Call { id: ItemId; personId: string; direction: 'in' | 'out' | 'missed'; at: string; durationSec: number; unlock?: Unlock }
 export interface Txn { id: ItemId; counterparty: string; amount: number; at: string; note?: string; unlock?: Unlock } // negative = money out
 export interface Mail { id: ItemId; from: string; to: string; subject: string; body: string; at: string; folder: 'inbox' | 'sent' | 'archive'; unlock?: Unlock }
+/** A workout from the fitness app. personId 'me' is the phone's owner; others appear in the friends feed. */
+export interface Workout { id: ItemId; personId: string; kind: string; start: string; durationMin: number; distanceKm?: number; place: string; note?: string; unlock?: Unlock }
+/** A video in the video app's watch history. watchedPct is how much was watched before it stopped. */
+export interface Video { id: ItemId; title: string; channel: string; at: string; watchedPct: number; unlock?: Unlock }
+export interface PostComment { from: string; text: string }
+/** A post in the social app's feed. personId 'me' is the phone's owner. */
+export interface Post { id: ItemId; personId: string; src?: string; caption: string; at: string; place?: string; likes: number; comments: PostComment[]; unlock?: Unlock }
 export interface CalEvent { id: ItemId; title: string; start: string; end: string; place?: string; unlock?: Unlock }
 
 export interface ChatNode {
@@ -40,7 +47,7 @@ export interface CaseFile {
   victim: { name: string; phoneOwnerLabel: string };
   people: Person[];
   chat: ChatScript;
-  phone: { threads: Thread[]; photos: Photo[]; calls: Call[]; bank: { bankName: string; accountName: string; balance: number; txns: Txn[] }; mail: Mail[]; calendar: CalEvent[] };
+  phone: { threads: Thread[]; photos: Photo[]; calls: Call[]; bank: { bankName: string; accountName: string; balance: number; txns: Txn[] }; mail: Mail[]; calendar: CalEvent[]; fitness?: Workout[]; videos?: Video[]; social?: { handle: string; posts: Post[] } };
   puzzles: Puzzle[];
   reveal: { summary: string; timeline: string[] };
 }

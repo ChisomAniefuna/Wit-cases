@@ -26,5 +26,8 @@ export function visibleItemIds(c: CaseFile, run: CaseRun): Set<ItemId> {
   p.bank.txns.forEach(add);
   p.mail.forEach(add);
   p.calendar.forEach(add);
+  p.fitness?.forEach(add);
+  p.videos?.forEach(add);
+  p.social?.posts.forEach(add);
   return out;
 }

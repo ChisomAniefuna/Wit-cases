@@ -21,10 +21,14 @@ import { Mail } from '../apps/Mail';
 import { Calendar } from '../apps/Calendar';
 import { InnerCircle } from '../apps/InnerCircle';
 import { CaseNotes } from '../apps/CaseNotes';
+import { Fitness } from '../apps/Fitness';
+import { Videos } from '../apps/Videos';
+import { Social } from '../apps/Social';
 import { t } from '../i18n';
 
 const EVIDENCE_APPS: Partial<Record<AppId, (p: AppProps) => React.ReactElement>> = {
   messages: Messages, photos: Photos, phone: PhoneApp, bank: Bank, mail: Mail, calendar: Calendar, circle: InnerCircle,
+  fitness: Fitness, videos: Videos, social: Social,
 };
 
 export function CaseScreen({ c }: { c: CaseFile }) {

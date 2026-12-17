@@ -15,12 +15,20 @@ function parseLocal(iso: string): Date {
   return new Date(y, m - 1, day, hh || 0, mm || 0, ss || 0);
 }
 
+/** Items from long before the case (more than about 11 months) show their year, so old history is not mistaken for recent. */
+function yearIfOld(d: Date, c: CaseFile): { year?: 'numeric' } {
+  const ageDays = (parseLocal(c.releaseDate).getTime() - d.getTime()) / 86_400_000;
+  return ageDays > 330 ? { year: 'numeric' } : {};
+}
+
 export function formatDateTime(iso: string, c: CaseFile): string {
-  return new Intl.DateTimeFormat(c.setting.locale, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', hour12: false }).format(parseLocal(iso));
+  const d = parseLocal(iso);
+  return new Intl.DateTimeFormat(c.setting.locale, { day: 'numeric', month: 'short', ...yearIfOld(d, c), hour: '2-digit', minute: '2-digit', hour12: false }).format(d);
 }
 
 export function formatDate(iso: string, c: CaseFile): string {
-  return new Intl.DateTimeFormat(c.setting.locale, { weekday: 'short', day: 'numeric', month: 'short' }).format(parseLocal(iso));
+  const d = parseLocal(iso);
+  return new Intl.DateTimeFormat(c.setting.locale, { weekday: 'short', day: 'numeric', month: 'short', ...yearIfOld(d, c) }).format(d);
 }
 
 export function formatTime(iso: string, c: CaseFile): string {

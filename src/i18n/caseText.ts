@@ -23,6 +23,13 @@ export function caseStrings(c: CaseFile): CaseText {
   for (const tx of c.phone.bank.txns) put(`txn.${tx.id}.note`, tx.note);
   for (const m of c.phone.mail) { put(`mail.${m.id}.subject`, m.subject); put(`mail.${m.id}.body`, m.body); }
   for (const e of c.phone.calendar) { put(`cal.${e.id}.title`, e.title); put(`cal.${e.id}.place`, e.place); }
+  for (const w of c.phone.fitness ?? []) { put(`fit.${w.id}.kind`, w.kind); put(`fit.${w.id}.place`, w.place); put(`fit.${w.id}.note`, w.note); }
+  for (const v of c.phone.videos ?? []) put(`vid.${v.id}.title`, v.title);
+  for (const x of c.phone.social?.posts ?? []) {
+    put(`post.${x.id}.caption`, x.caption);
+    put(`post.${x.id}.place`, x.place);
+    x.comments.forEach((cm, i) => put(`post.${x.id}.comment.${i}`, cm.text));
+  }
   for (const pz of c.puzzles) {
     put(`puzzle.${pz.id}.prompt`, pz.prompt);
     pz.options?.forEach((o) => put(`puzzle.${pz.id}.option.${o.id}`, o.text));
@@ -59,6 +66,14 @@ export function localizeCase(c: CaseFile, text: CaseText | undefined, lang: Lang
       bank: { ...c.phone.bank, accountName: tr('bank.account', c.phone.bank.accountName), txns: c.phone.bank.txns.map((tx) => ({ ...tx, note: opt(`txn.${tx.id}.note`, tx.note) })) },
       mail: c.phone.mail.map((m) => ({ ...m, subject: tr(`mail.${m.id}.subject`, m.subject), body: tr(`mail.${m.id}.body`, m.body) })),
       calendar: c.phone.calendar.map((e) => ({ ...e, title: tr(`cal.${e.id}.title`, e.title), place: opt(`cal.${e.id}.place`, e.place) })),
+      ...(c.phone.fitness ? { fitness: c.phone.fitness.map((w) => ({ ...w, kind: tr(`fit.${w.id}.kind`, w.kind), place: tr(`fit.${w.id}.place`, w.place), note: opt(`fit.${w.id}.note`, w.note) })) } : {}),
+      ...(c.phone.videos ? { videos: c.phone.videos.map((v) => ({ ...v, title: tr(`vid.${v.id}.title`, v.title) })) } : {}),
+      ...(c.phone.social ? { social: { ...c.phone.social, posts: c.phone.social.posts.map((x) => ({
+        ...x,
+        caption: tr(`post.${x.id}.caption`, x.caption),
+        place: opt(`post.${x.id}.place`, x.place),
+        comments: x.comments.map((cm, i) => ({ ...cm, text: tr(`post.${x.id}.comment.${i}`, cm.text) })),
+      })) } } : {}),
     },
     puzzles: c.puzzles.map((pz) => ({
       ...pz,

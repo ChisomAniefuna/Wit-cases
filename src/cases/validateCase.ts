@@ -36,6 +36,9 @@ const schema = z.object({
     bank: z.object({ bankName: z.string(), accountName: z.string(), balance: z.number(), txns: z.array(z.object({ id: z.string(), counterparty: z.string(), amount: z.number(), at: iso, note: z.string().optional(), unlock })) }),
     mail: z.array(z.object({ id: z.string(), from: z.string(), to: z.string(), subject: z.string(), body: z.string(), at: iso, folder: z.enum(['inbox', 'sent', 'archive']), unlock })),
     calendar: z.array(z.object({ id: z.string(), title: z.string(), start: iso, end: iso, place: z.string().optional(), unlock })),
+    fitness: z.array(z.object({ id: z.string(), personId: z.string(), kind: z.string(), start: iso, durationMin: z.number().min(0), distanceKm: z.number().min(0).optional(), place: z.string(), note: z.string().optional(), unlock })).optional(),
+    videos: z.array(z.object({ id: z.string(), title: z.string(), channel: z.string(), at: iso, watchedPct: z.number().min(0).max(100), unlock })).optional(),
+    social: z.object({ handle: z.string(), posts: z.array(z.object({ id: z.string(), personId: z.string(), src: z.string().optional(), caption: z.string(), at: iso, place: z.string().optional(), likes: z.number().min(0), comments: z.array(z.object({ from: z.string(), text: z.string() })), unlock })) }).optional(),
   }),
   puzzles: z.array(z.object({
     id: z.string(),
@@ -60,6 +63,9 @@ function itemIdList(c: CaseFile): ItemId[] {
     ...p.bank.txns.map((x) => x.id),
     ...p.mail.map((x) => x.id),
     ...p.calendar.map((x) => x.id),
+    ...(p.fitness ?? []).map((x) => x.id),
+    ...(p.videos ?? []).map((x) => x.id),
+    ...(p.social?.posts ?? []).map((x) => x.id),
   ];
 }
 
@@ -119,6 +125,9 @@ export function validateCase(c: CaseFile): string[] {
   // References from phone content
   for (const t of c.phone.threads) if (!personIds.has(t.personId)) errors.push(`Thread ${t.id}: person "${t.personId}" does not exist`);
   for (const k of c.phone.calls) if (!personIds.has(k.personId)) errors.push(`Call ${k.id}: person "${k.personId}" does not exist`);
+  const owner = (id: string) => id === 'me' || personIds.has(id);
+  for (const w of c.phone.fitness ?? []) if (!owner(w.personId)) errors.push(`Workout ${w.id}: person "${w.personId}" does not exist`);
+  for (const x of c.phone.social?.posts ?? []) if (!owner(x.personId)) errors.push(`Post ${x.id}: person "${x.personId}" does not exist`);
 
   // Unlock references
   const checkUnlock = (owner: string, u?: { afterPuzzle?: string; afterChatNode?: string }) => {
@@ -126,7 +135,7 @@ export function validateCase(c: CaseFile): string[] {
     if (u?.afterChatNode && !nodeIds.has(u.afterChatNode)) errors.push(`${owner}: unlock chat node "${u.afterChatNode}" does not exist`);
   };
   const p = c.phone;
-  [...c.people, ...p.threads.flatMap((t) => t.messages), ...p.photos, ...p.calls, ...p.bank.txns, ...p.mail, ...p.calendar, ...c.puzzles]
+  [...c.people, ...p.threads.flatMap((t) => t.messages), ...p.photos, ...p.calls, ...p.bank.txns, ...p.mail, ...p.calendar, ...(p.fitness ?? []), ...(p.videos ?? []), ...(p.social?.posts ?? []), ...c.puzzles]
     .forEach((x) => checkUnlock(`Item ${x.id}`, x.unlock));
 
   // Puzzles
