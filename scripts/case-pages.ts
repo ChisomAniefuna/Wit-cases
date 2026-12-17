@@ -15,6 +15,13 @@ function setMeta(html: string, attr: 'property' | 'name', key: string, value: st
   return re.test(html) ? html.replace(re, tag) : html.replace('</head>', `${tag}\n</head>`);
 }
 
+/** The site's public address: SITE_URL if set, else the production address Vercel gives the build. */
+export function siteUrlFromEnv(env: Record<string, string | undefined>): string {
+  if (env.SITE_URL) return env.SITE_URL;
+  if (env.VERCEL_PROJECT_PRODUCTION_URL) return `https://${env.VERCEL_PROJECT_PRODUCTION_URL}`;
+  return '';
+}
+
 export function writeCasePages(distDir: string, cases: CaseFile[], siteUrl = ''): void {
   const base = readFileSync(join(distDir, 'index.html'), 'utf8');
   const root = siteUrl.replace(/\/$/, '');
@@ -37,6 +44,6 @@ export function writeCasePages(distDir: string, cases: CaseFile[], siteUrl = '')
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
   const { CASES } = await import('../src/cases/index');
-  writeCasePages('dist', CASES, process.env.SITE_URL ?? '');
+  writeCasePages('dist', CASES, siteUrlFromEnv(process.env));
   console.log(`Wrote ${CASES.length} case pages`);
 }

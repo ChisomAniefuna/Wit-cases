@@ -1,0 +1,11 @@
+# Never upload local secrets or tooling to Vercel.
+.env
+.env.*
+!.env.example
+node_modules
+dist
+.superpowers
+.agents
+.claude
+skills-lock.json
+.vercel

@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { mkdtempSync, writeFileSync, readFileSync, existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { writeCasePages } from '../../scripts/case-pages';
+import { writeCasePages, siteUrlFromEnv } from '../../scripts/case-pages';
 import { fixtureCase } from '../fixtures/fixtureCase';
 
 const BASE = `<!doctype html><html><head>
@@ -39,4 +39,12 @@ describe('case pages', () => {
     writeCasePages(dist, [fixtureCase], 'https://witness.example/');
     expect(readFileSync(join(dist, 'case', 'fixture', 'index.html'), 'utf8')).toContain('content="https://witness.example/og/fixture.png"');
   });
+});
+
+describe('siteUrlFromEnv', () => {
+  it('prefers SITE_URL', () =>
+    expect(siteUrlFromEnv({ SITE_URL: 'https://witness.example', VERCEL_PROJECT_PRODUCTION_URL: 'wit.vercel.app' })).toBe('https://witness.example'));
+  it("falls back to Vercel's production address", () =>
+    expect(siteUrlFromEnv({ VERCEL_PROJECT_PRODUCTION_URL: 'wit-cases.vercel.app' })).toBe('https://wit-cases.vercel.app'));
+  it('is empty with neither', () => expect(siteUrlFromEnv({})).toBe(''));
 });
