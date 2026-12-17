@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import { Link } from 'react-router-dom';
 import type { CaseFile } from '../cases/types';
 import { loadProgress, lockReason } from '../game/progress';
@@ -8,6 +8,24 @@ import { t } from '../i18n';
 import { LangPicker } from '../i18n/LangPicker';
 import { upcomingNote } from '../lib/upcoming';
 import { ProTeaser } from '../ui/ProTeaser';
+import type { HeroLines } from './HeroDemo';
+
+// The demo and its kit load after the page, so the first paint doesn't wait for them
+const HeroDemo = lazy(() => import('./HeroDemo'));
+
+// The hero demo plays the opening of Case 1, in the player's language
+function heroLines(cases: CaseFile[]): HeroLines | null {
+  const c = cases.find((x) => x.id === 'case-1');
+  if (!c) return null;
+  const node = (id: string) => c.chat.nodes.find((n) => n.id === id)?.text;
+  const c1 = node('c1'), c2 = node('c2'), pickA = node('pa'), pickB = node('pb'), reply = node('c3b');
+  const name = c.people.find((p) => p.id === c.witness.personId)?.name;
+  if (!c1 || !c2 || !pickA || !pickB || !reply || !name) return null;
+  return {
+    date: t('lp.lock.date'), priya: t('lp.lock.priya'), priyaTime: '00:16', now: t('lp.lock.now'),
+    name, back: t('nav.back'), today: t('chat.today'), c1, c2, pickA, pickB, reply, typeOwn: t('chat.typePlaceholder'),
+  };
+}
 
 const STEPS = [
   { title: 'lp.step1.title', body: 'lp.step1.body' },
@@ -20,6 +38,7 @@ export function Landing({ cases, today }: { cases: CaseFile[]; today: string }) 
   const progress = loadProgress();
   const first = cases[0];
   const launched = first && today >= first.releaseDate;
+  const hero = heroLines(cases);
 
   const openPro = () => {
     track('pro_feature_tapped', { feature: 'live_witness', from: 'landing' });
@@ -45,15 +64,13 @@ export function Landing({ cases, today }: { cases: CaseFile[]; today: string }) 
           <p className="lp-small">{t('lp.free')}</p>
         </div>
 
-        <div className="lp-device" aria-hidden="true">
-          <div className="lp-device-screen">
-            <div className="lp-lock-date">{t('lp.lock.date')}</div>
-            <div className="lp-lock-time">6:52</div>
-            <div className="lp-notif red"><b>{t('lp.lock.missed')}</b><span>Priya</span><i>00:12</i></div>
-            <div className="lp-notif"><b>Priya</b><span>{t('lp.lock.priya')}</span><i>00:16</i></div>
-            <div className="lp-notif"><b>{t('lp.lock.unknown')}</b><span>{t('lp.lock.unknownText')}</span><i>{t('lp.lock.now')}</i></div>
+        {hero && (
+          <div className="lp-demo" aria-hidden="true">
+            <Suspense fallback={<div className="lp-demo-wait" />}>
+              <HeroDemo lines={hero} />
+            </Suspense>
           </div>
-        </div>
+        )}
       </header>
 
       <section className="lp-section lp-wrap">

@@ -1,0 +1,138 @@
+/* The landing hero demo. Scoped under .hd; the kit's own CSS is layered below it. */
+.hd {
+  & .ss-stage {
+    /* The page is the ground: no plate behind the phone */
+    background: transparent;
+    overflow: hidden;
+    /* The game's own chat: amber is the player's hand, slate is the witness */
+    --ss-accent: #f0a33a;
+  }
+
+  /* Pinned from the top, centered, fading out at its foot over filler only */
+  .hd-foot {
+    position: absolute;
+    inset: 0;
+    -webkit-mask-image: linear-gradient(to bottom, #000 79%, transparent 99%);
+    mask-image: linear-gradient(to bottom, #000 79%, transparent 99%);
+  }
+
+  .hd-phone {
+    position: absolute;
+    top: 26px;
+    left: 23.5px;
+  }
+
+  & .ss-stage[data-layout='compact'] .hd-phone {
+    left: 23px;
+    top: 22px;
+  }
+
+  /* A message from a contact shows their round picture, not an app tile */
+  .hd-lock .ss-notification__icon,
+  .hd-expand .ss-notification__icon {
+    background: none;
+    border-radius: 50%;
+  }
+
+  /* The app layer sits under the status bar and island, hidden until launch */
+  .hd-app {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    visibility: hidden;
+  }
+
+  .hd-app[data-open] {
+    visibility: visible;
+  }
+
+  .hd-expand {
+    --ss-expand-bg: #0a111d;
+  }
+
+  .hd-chat {
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 600px;
+    display: flex;
+    flex-direction: column;
+    background: #0a111d;
+    color: #dce6f2;
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  }
+
+  .hd-bar {
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 58px 14px 12px 24px;
+    background: #17233a;
+    border-bottom: 1px solid #273752;
+  }
+
+  .hd-back {
+    color: #f0a33a;
+    font-size: 16px;
+    margin-right: 4px;
+  }
+
+  .hd-name {
+    font-size: 17px;
+    font-weight: 650;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* As in the game: the log fills from the top under the header, the replies
+     and the composer stay docked at the foot, so nothing jumps as messages land */
+  .hd-thread.hd-thread {
+    flex: 1;
+    min-height: 0;
+    justify-content: flex-start;
+    padding: 6px 14px 10px;
+    font-size: 15px;
+    /* The game's own chat: amber is the player's hand, slate is the witness */
+    --ss-me: #f0a33a;
+    --ss-me-text: #241503;
+    --ss-them: #1f2d47;
+    --ss-them-text: #dce6f2;
+    --ss-thread-ground: #0a111d;
+  }
+
+  .hd-picks-wrap {
+    flex: none;
+  }
+
+  .hd-picks {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+    padding: 12px 14px;
+    border-top: 1px solid #273752;
+  }
+
+  .hd-pick {
+    max-width: 86%;
+    padding: 10px 15px;
+    border-radius: 19px 19px 6px 19px;
+    border: 1.5px solid #f0a33a;
+    color: #f0a33a;
+    font-size: 15px;
+    font-weight: 550;
+    line-height: 1.3;
+    text-align: right;
+  }
+
+  /* The composer is a docked bar, its words on the log's text edge */
+  .hd-compose {
+    flex: none;
+    padding: 13px 14px 16px 24px;
+    border-top: 1px solid #273752;
+    background: #0e1726;
+    color: #5d6f8a;
+    font-size: 15px;
+  }
+}
