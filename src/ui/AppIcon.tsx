@@ -7,7 +7,7 @@ import type { ReactNode } from 'react';
  */
 export type IconName =
   | 'messages' | 'phone' | 'mail' | 'photos' | 'calendar' | 'bank' | 'circle'
-  | 'fitness' | 'videos' | 'social' | 'witness' | 'notes' | 'live' | 'scan';
+  | 'fitness' | 'videos' | 'social' | 'feed' | 'witness' | 'notes' | 'live' | 'scan';
 
 interface Props {
   name: IconName;
@@ -116,6 +116,13 @@ function draw({ name, weekday = '', day = 1, monogram = '' }: Props): ReactNode 
           <path d="M9.5 30C14 21.5 21.5 17 30 17s16 4.5 20.5 13C46 38.5 38.5 43 30 43S14 38.5 9.5 30z" fill="#fff" />
           <circle cx="30" cy="30" r="8" fill="#2f86e6" />
           <circle cx="32.6" cy="27.4" r="2.4" fill="#fff" />
+        </Tile>
+      );
+    case 'feed':
+      return (
+        <Tile id="feed" from="#ff8a3d" to="#e0336b">
+          <path d="M13 17.5c0-2.5 2-4.5 4.5-4.5h25c2.5 0 4.5 2 4.5 4.5v17c0 2.5-2 4.5-4.5 4.5H28l-9 7.5V39h-1.5c-2.5 0-4.5-2-4.5-4.5z" fill="#fff" />
+          <path d="M26.5 19.5l-2 15M34.5 19.5l-2 15M21.5 24.5h15M20.5 29.5h15" stroke="#e8496a" strokeWidth="2.6" strokeLinecap="round" />
         </Tile>
       );
     case 'witness':

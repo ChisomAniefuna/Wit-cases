@@ -13,6 +13,12 @@ export interface Workout { id: ItemId; personId: string; kind: string; start: st
 /** A video in the video app's watch history. watchedPct is how much was watched before it stopped. */
 export interface Video { id: ItemId; title: string; channel: string; at: string; watchedPct: number; unlock?: Unlock }
 export interface PostComment { from: string; text: string }
+/** A quoted post inside a public feed post. */
+export interface FeedQuote { name: string; handle: string; text: string }
+/** A stranger's public post under a trending tag. Flavour only, not evidence, and kept in its original wording in every language. */
+export interface FeedPost { name: string; handle: string; at: string; text: string; likes: number; reposts: number; quote?: FeedQuote }
+/** A public feed trending around the case: the tag, the city it trends in, its total post count, and the posts. */
+export interface Feed { tag: string; place: string; total: number; posts: FeedPost[] }
 /** A post in the social app's feed. personId 'me' is the phone's owner. */
 export interface Post { id: ItemId; personId: string; src?: string; caption: string; at: string; place?: string; likes: number; comments: PostComment[]; unlock?: Unlock }
 export interface CalEvent { id: ItemId; title: string; start: string; end: string; place?: string; unlock?: Unlock }
@@ -47,7 +53,7 @@ export interface CaseFile {
   victim: { name: string; phoneOwnerLabel: string };
   people: Person[];
   chat: ChatScript;
-  phone: { threads: Thread[]; photos: Photo[]; calls: Call[]; bank: { bankName: string; accountName: string; balance: number; txns: Txn[] }; mail: Mail[]; calendar: CalEvent[]; fitness?: Workout[]; videos?: Video[]; social?: { handle: string; posts: Post[] } };
+  phone: { threads: Thread[]; photos: Photo[]; calls: Call[]; bank: { bankName: string; accountName: string; balance: number; txns: Txn[] }; mail: Mail[]; calendar: CalEvent[]; fitness?: Workout[]; videos?: Video[]; social?: { handle: string; posts: Post[] }; feed?: Feed };
   puzzles: Puzzle[];
   reveal: { summary: string; timeline: string[] };
 }

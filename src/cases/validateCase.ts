@@ -39,6 +39,7 @@ const schema = z.object({
     fitness: z.array(z.object({ id: z.string(), personId: z.string(), kind: z.string(), start: iso, durationMin: z.number().min(0), distanceKm: z.number().min(0).optional(), place: z.string(), note: z.string().optional(), unlock })).optional(),
     videos: z.array(z.object({ id: z.string(), title: z.string(), channel: z.string(), at: iso, watchedPct: z.number().min(0).max(100), unlock })).optional(),
     social: z.object({ handle: z.string(), posts: z.array(z.object({ id: z.string(), personId: z.string(), src: z.string().optional(), caption: z.string(), at: iso, place: z.string().optional(), likes: z.number().min(0), comments: z.array(z.object({ from: z.string(), text: z.string() })), unlock })) }).optional(),
+    feed: z.object({ tag: z.string(), place: z.string(), total: z.number().min(0), posts: z.array(z.object({ name: z.string(), handle: z.string().startsWith('@'), at: iso, text: z.string(), likes: z.number().min(0), reposts: z.number().min(0), quote: z.object({ name: z.string(), handle: z.string().startsWith('@'), text: z.string() }).optional() })) }).optional(),
   }),
   puzzles: z.array(z.object({
     id: z.string(),

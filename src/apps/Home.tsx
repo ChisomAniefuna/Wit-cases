@@ -4,6 +4,7 @@ import { AppIcon, type IconName } from '../ui/AppIcon';
 import { FITNESS_APP } from './Fitness';
 import { VIDEO_APP } from './Videos';
 import { SOCIAL_APP } from './Social';
+import { FEED_APP } from './Feed';
 import type { AppId } from './types';
 import { t, type UiKey } from '../i18n';
 
@@ -18,7 +19,7 @@ interface Props {
 
 type GridApp = { id: AppId & IconName; label: string };
 
-/** The apps on this phone: the standard set, plus fitness, video and social apps when the owner used them. */
+/** The apps on this phone: the standard set, plus fitness, video, social and public-feed apps when the owner used them. */
 export function phoneApps(c: CaseFile): GridApp[] {
   const base: { id: AppId & IconName; label: UiKey }[] = [
     { id: 'messages', label: 'app.messages' },
@@ -33,6 +34,7 @@ export function phoneApps(c: CaseFile): GridApp[] {
   if (c.phone.fitness?.length) out.push({ id: 'fitness', label: FITNESS_APP });
   if (c.phone.videos?.length) out.push({ id: 'videos', label: VIDEO_APP });
   if (c.phone.social?.posts.length) out.push({ id: 'social', label: SOCIAL_APP });
+  if (c.phone.feed?.posts.length) out.push({ id: 'feed', label: FEED_APP });
   return out;
 }
 
