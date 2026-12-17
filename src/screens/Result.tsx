@@ -40,7 +40,7 @@ export function Result({ c, cases, today }: { c: CaseFile; cases: CaseFile[]; to
         <div className="muted" style={{ letterSpacing: '0.16em', fontSize: 11, textTransform: 'uppercase' }}>Case {c.number} closed</div>
         <h1 style={{ fontSize: 26, marginTop: 4 }}>{c.title}</h1>
         <div className="big-score" data-testid="result-score">{score}</div>
-        <div className="muted">out of {MAX_CASE_SCORE} · Best {Math.max(entry.bestScore, score)}</div>
+        <div className="muted">out of {MAX_CASE_SCORE}. Your best is {Math.max(entry.bestScore, score)}.</div>
 
         <h2>What really happened</h2>
         <p className="summary">{c.reveal.summary}</p>

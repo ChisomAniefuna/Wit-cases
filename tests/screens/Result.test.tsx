@@ -50,7 +50,7 @@ describe('Result', () => {
     seed(true, 900);
     renderAt('/case/case-1/result');
     expect(screen.getByTestId('result-score')).toHaveTextContent('850');
-    expect(screen.getByText(/Best 900/)).toBeInTheDocument();
+    expect(screen.getByText(/Your best is 900/)).toBeInTheDocument();
     expect(screen.getByText('Anna did it.')).toBeInTheDocument();
     expect(screen.getByText('22:30 Anna leaves')).toBeInTheDocument();
   });

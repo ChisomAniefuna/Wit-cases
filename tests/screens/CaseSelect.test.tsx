@@ -19,7 +19,7 @@ describe('CaseSelect', () => {
     renderAt('/cases');
     expect(screen.getByText('Silent Night')).toBeInTheDocument();
     expect(screen.getByText('Hook 1')).toBeInTheDocument();
-    expect(screen.getByText(/Best 640/)).toBeInTheDocument();
+    expect(screen.getByText(/Best score 640 of 1000/)).toBeInTheDocument();
   });
   it('a case not yet released shows its release date', () => {
     renderAt('/cases');

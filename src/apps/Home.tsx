@@ -31,8 +31,8 @@ export function Home({ c, score, unread, onOpen, onPro, onExit }: Props) {
         <span className="score">{score} / {MAX_CASE_SCORE}</span>
       </div>
       <div className="home-sub">
-        Case {c.number}: {c.title}
-        {onExit && <> · <button className="link" onClick={onExit}>Leave case</button></>}
+        <span>Case {c.number}: {c.title}</span>
+        {onExit && <button className="link" onClick={onExit}>Leave case</button>}
       </div>
       <div className="app-grid">
         {GRID.map((a) => (
@@ -41,12 +41,12 @@ export function Home({ c, score, unread, onOpen, onPro, onExit }: Props) {
             {a.label}
           </button>
         ))}
-        <button className="app-icon" onClick={() => onPro('live_witness')} aria-label="Talk to the witness live (Pro)">
+        <button className="app-icon app-live" onClick={() => onPro('live_witness')} aria-label="Talk to the witness live (Pro)">
           <span className="glyph"><Glyph name="live" /></span>
           <span className="pro-badge">Pro</span>
           Live witness
         </button>
-        <button className="app-icon" onClick={() => onPro('room_scan')} aria-label="Scan your own room (Pro)">
+        <button className="app-icon app-scan" onClick={() => onPro('room_scan')} aria-label="Scan your own room (Pro)">
           <span className="glyph"><Glyph name="scan" /></span>
           <span className="pro-badge">Pro</span>
           Room scan
