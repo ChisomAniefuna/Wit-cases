@@ -111,7 +111,7 @@ h1, h2, h3 { margin: 0; font-weight: 650; letter-spacing: -0.01em; }
 .case-card .meta { margin-top: 12px; font-size: 14px; font-weight: 600; color: var(--amber); }
 .case-card.locked .num, .case-card.locked .meta { color: var(--fog-2); }
 .case-card.locked h2, .case-card.locked p { opacity: 0.6; }
-.stamp { position: absolute; top: 20px; right: 20px; font-family: var(--display); font-weight: 800; font-size: 15px; color: var(--good); border: 2px solid var(--good); padding: 1px 8px; border-radius: 4px; transform: rotate(5deg); opacity: 0.85; }
+.stamp { position: absolute; bottom: 20px; right: 20px; font-family: var(--display); font-weight: 800; font-size: 15px; color: var(--good); border: 2px solid var(--good); padding: 1px 8px; border-radius: 4px; transform: rotate(5deg); opacity: 0.85; }
 .footer-note { color: var(--fog-2); font-size: 13px; padding: 0 24px 28px; }
 
 /* ---------- Generic ---------- */

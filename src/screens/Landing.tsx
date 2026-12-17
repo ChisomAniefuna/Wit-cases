@@ -4,6 +4,7 @@ import type { CaseFile } from '../cases/types';
 import { loadProgress, lockReason } from '../game/progress';
 import { track } from '../lib/analytics';
 import { releaseLabel } from '../lib/format';
+import { upcomingNote } from '../lib/upcoming';
 import { ProTeaser } from '../ui/ProTeaser';
 
 const STEPS = [
@@ -88,7 +89,7 @@ export function Landing({ cases, today }: { cases: CaseFile[]; today: string }) 
             <span className="lp-case-n" aria-hidden="true">{cases.length + 1}</span>
             <span className="lp-case-place">On the way</span>
             <h3>More cases are coming</h3>
-            <p>A New Year case on 30 December, then two more in January.</p>
+            <p>{upcomingNote(cases.length)}</p>
           </div>
         </div>
       </section>

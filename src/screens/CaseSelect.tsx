@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import type { CaseFile } from '../cases/types';
 import { lockReason, type Progress } from '../game/progress';
 import { releaseLabel } from '../lib/format';
+import { upcomingNote } from '../lib/upcoming';
 
 export function lockLabel(c: CaseFile, all: CaseFile[], reason: ReturnType<typeof lockReason>): string {
   if (reason === 'not-released') return releaseLabel(c.releaseDate);
@@ -47,7 +48,7 @@ export function CaseSelect({ cases, progress, today }: { cases: CaseFile[]; prog
           );
         })}
       </div>
-      <p className="footer-note">A new case arrives on 30 December, then two more in January.</p>
+      <p className="footer-note">{upcomingNote(cases.length)}</p>
     </div>
   );
 }
