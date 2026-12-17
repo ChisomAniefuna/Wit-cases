@@ -3,7 +3,7 @@ import { byNewest, formatDateTime } from '../lib/format';
 import type { AppProps } from './types';
 import { t } from '../i18n';
 
-export const FEED_APP = 'Gist';
+export const FEED_APP = 'X';
 
 const initial = (name: string) => name.replace(/[^\p{L}\p{N}]/gu, '').slice(0, 1).toUpperCase();
 

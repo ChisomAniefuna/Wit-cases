@@ -28,7 +28,7 @@ export const es: Dict = {
   'lp.pro.body': 'Habla con el testigo en voz alta o convierte tu propia habitación en la escena del crimen. Llegará con Witness Pro.',
   'lp.pro.cta': 'Apuntarme a la lista de Pro',
   'lp.final': 'Alguien está mintiendo.',
-  'lp.footer': 'Todas las personas, lugares, marcas y bancos de Witness son inventados.',
+  'lp.footer': "Las personas, los casos y los bancos de Witness son inventados. Los nombres de apps reales solo ambientan la historia; Witness no tiene relación con esas empresas.",
   'upcoming.all': 'Hay más casos en camino.',
   'upcoming.three': 'Llegan dos casos más en enero: uno sobre trabajo y otro sobre dinero.',
   'upcoming.early': 'El 30 de diciembre llega un caso de Año Nuevo y en enero, dos más.',

@@ -30,7 +30,7 @@ export const en = {
   'lp.pro.body': 'Talk to the witness out loud, or turn your own room into the crime scene. These are coming to Witness Pro.',
   'lp.pro.cta': 'Join the Pro waitlist',
   'lp.final': 'Someone is lying.',
-  'lp.footer': 'Every person, place, brand and bank in Witness is made up.',
+  'lp.footer': "People, cases and banks in Witness are made up. Real app names are used only to set the scene; Witness is not linked to those companies.",
 
   // upcoming cases note
   'upcoming.all': 'More cases are on the way.',

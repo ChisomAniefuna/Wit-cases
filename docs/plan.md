@@ -9,7 +9,7 @@
 ```
 This repo is Witness, a mobile-first web detective game. Read docs/design.md and docs/plan.md before any work.
 Build the tasks in docs/plan.md in order, test-first, one task at a time. Run `npm test` before every commit.
-Never use em dashes in player-facing text. Use only fictional brands, banks and people. No AI calls and no game server.
+Never use em dashes in player-facing text. Use only fictional people, banks and companies. Social and video apps on the phones use their real names (Instagram, YouTube, X, Strava). No AI calls and no game server.
 ```
 
 4. Ask Codex: "Do Task 1 from docs/plan.md." When its tests pass and you've glanced at the result, move to Task 2.
@@ -35,7 +35,7 @@ Never use em dashes in player-facing text. Use only fictional brands, banks and 
 - Replays allowed; best score kept. Cases unlock in order and only on or after their release date (player's local date).
 - No AI, no payments, no accounts, no game server.
 - International settings; currency and date formats follow each case's `setting.locale` and `setting.currency`.
-- Only fictional brands, banks, email providers and people. No real logos.
+- Fictional people, banks, companies and email providers. Social and video apps on the phones use their real names (Instagram, YouTube, X, Strava); the bank is always fictional.
 - No em dashes in any player-facing text (enforced by the case validator).
 - Witness chat choices change what is revealed, never the culprit.
 - Mobile-first: designed for a 390px wide screen; on wider screens the phone is centred at max 430px wide.

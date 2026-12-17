@@ -4,7 +4,7 @@ import { EvidenceItem } from './EvidenceItem';
 import type { AppProps } from './types';
 import { t } from '../i18n';
 
-export const VIDEO_APP = 'Watchly';
+export const VIDEO_APP = 'YouTube';
 
 /** The video app's watch history, newest first, with how far each video got. */
 export function Videos({ c, visible, picking, onPick, onBack }: AppProps) {

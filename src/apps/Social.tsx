@@ -4,7 +4,7 @@ import { EvidenceItem } from './EvidenceItem';
 import type { AppProps } from './types';
 import { t } from '../i18n';
 
-export const SOCIAL_APP = 'Glimpse';
+export const SOCIAL_APP = 'Instagram';
 
 /** The social app's feed: the owner's posts and friends' posts, newest first. */
 export function Social({ c, visible, picking, onPick, onBack }: AppProps) {

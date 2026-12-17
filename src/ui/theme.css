@@ -400,7 +400,7 @@ h1, h2, h3 { margin: 0; font-weight: 650; letter-spacing: -0.01em; }
 .lang-picker option { color: #0e1726; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-/* Gist, the public feed */
+/* X, the public feed */
 .feed-trend { padding: 14px 16px 12px; border-bottom: 1px solid var(--line); text-align: left; }
 .feed-trend .sub { color: var(--fog); font-size: 12.5px; }
 .feed-tag { font-weight: 750; font-size: 20px; margin: 2px 0; color: #ff7a59; }

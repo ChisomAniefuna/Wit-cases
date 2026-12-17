@@ -5,7 +5,7 @@ import { EvidenceItem } from './EvidenceItem';
 import type { AppProps } from './types';
 import { t } from '../i18n';
 
-export const FITNESS_APP = 'Pulse';
+export const FITNESS_APP = 'Strava';
 
 /** The fitness app: the owner's workouts, then friends' workouts from the shared feed. */
 export function Fitness({ c, visible, picking, onPick, onBack }: AppProps) {

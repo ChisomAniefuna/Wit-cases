@@ -2,8 +2,8 @@ import type { ReactNode } from 'react';
 
 /**
  * Home-screen icons drawn as whole tiles, the way a real phone shows them: a coloured
- * square with a solid white symbol. Brands inside the game (bank, video, social, fitness)
- * are fictional, so their icons are our own designs.
+ * square with a solid white symbol. The bank is fictional; the social, video and fitness apps
+ * are real apps (Instagram, YouTube, X, Strava), drawn simply in their familiar colours.
  */
 export type IconName =
   | 'messages' | 'phone' | 'mail' | 'photos' | 'calendar' | 'bank' | 'circle'
@@ -97,32 +97,41 @@ function draw({ name, weekday = '', day = 1, monogram = '' }: Props): ReactNode 
       );
     case 'fitness':
       return (
-        <Tile id="fit" from="#ff7a59" to="#e2335f">
-          <path d="M30 46.5S12.5 36 12.5 24.6c0-5.3 4-9.1 8.8-9.1 3.6 0 6.8 2.1 8.7 5.2 1.9-3.1 5.1-5.2 8.7-5.2 4.8 0 8.8 3.8 8.8 9.1C47.5 36 30 46.5 30 46.5z" fill="#fff" />
-          <path d="M14 29h8.5l3-6 4.5 12 3.5-8 2 2H46" fill="none" stroke="#ec4a5e" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
+        <Tile id="fit" from="#fc5200" to="#fc5200">
+          <path d="M25.5 12 14 35h7l4.5-9 4.5 9h7z" fill="#fff" />
+          <path d="M37 35l-3.5 7-3.5-7h-4.5l8 16 8-16z" fill="#ffc4a6" />
         </Tile>
       );
     case 'videos':
       return (
-        <Tile id="vid" from="#30c9b4" to="#3557d6">
-          <rect x="11" y="16" width="38" height="25" rx="7" fill="#fff" />
-          <path d="M26.5 22.5v12l10-6z" fill="#3a6fd8" />
-          <path d="M22 46h16" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" />
+        <Tile id="vid" from="#ffffff" to="#ffffff">
+          <rect x="9" y="17" width="42" height="27" rx="8" fill="#ff0033" />
+          <path d="M26 24v13l11.5-6.5z" fill="#fff" />
         </Tile>
       );
     case 'social':
       return (
-        <Tile id="soc" from="#3fd6a0" to="#2a7bea">
-          <path d="M9.5 30C14 21.5 21.5 17 30 17s16 4.5 20.5 13C46 38.5 38.5 43 30 43S14 38.5 9.5 30z" fill="#fff" />
-          <circle cx="30" cy="30" r="8" fill="#2f86e6" />
-          <circle cx="32.6" cy="27.4" r="2.4" fill="#fff" />
-        </Tile>
+        <>
+          <defs>
+            <radialGradient id="ai-ig" cx="0.28" cy="1.05" r="1.3">
+              <stop offset="0" stopColor="#ffd776" />
+              <stop offset="0.12" stopColor="#ffd776" />
+              <stop offset="0.38" stopColor="#f3613b" />
+              <stop offset="0.6" stopColor="#d92e7f" />
+              <stop offset="0.85" stopColor="#7638fa" />
+            </radialGradient>
+          </defs>
+          <rect width="60" height="60" fill="url(#ai-ig)" />
+          <rect x="14" y="14" width="32" height="32" rx="9.5" fill="none" stroke="#fff" strokeWidth="3.4" />
+          <circle cx="30" cy="30" r="7.6" fill="none" stroke="#fff" strokeWidth="3.4" />
+          <circle cx="39" cy="21" r="2.1" fill="#fff" />
+        </>
       );
     case 'feed':
       return (
-        <Tile id="feed" from="#ff8a3d" to="#e0336b">
-          <path d="M13 17.5c0-2.5 2-4.5 4.5-4.5h25c2.5 0 4.5 2 4.5 4.5v17c0 2.5-2 4.5-4.5 4.5H28l-9 7.5V39h-1.5c-2.5 0-4.5-2-4.5-4.5z" fill="#fff" />
-          <path d="M26.5 19.5l-2 15M34.5 19.5l-2 15M21.5 24.5h15M20.5 29.5h15" stroke="#e8496a" strokeWidth="2.6" strokeLinecap="round" />
+        <Tile id="feed" from="#000000" to="#000000">
+          <path d="M17 16h8l18 28h-8z" fill="#fff" />
+          <path d="M41.5 16h3.3L32.2 30.4l-1.8-2.5zM15.2 44l12.9-14.7 1.8 2.5L18.6 44z" fill="#fff" />
         </Tile>
       );
     case 'witness':
