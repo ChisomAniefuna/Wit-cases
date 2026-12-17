@@ -38,6 +38,7 @@ const schema = z.object({
     calendar: z.array(z.object({ id: z.string(), title: z.string(), start: iso, end: iso, place: z.string().optional(), unlock })),
     fitness: z.array(z.object({ id: z.string(), personId: z.string(), kind: z.string(), start: iso, durationMin: z.number().min(0), distanceKm: z.number().min(0).optional(), place: z.string(), note: z.string().optional(), unlock })).optional(),
     videos: z.array(z.object({ id: z.string(), title: z.string(), channel: z.string(), at: iso, watchedPct: z.number().min(0).max(100), unlock })).optional(),
+    searches: z.array(z.object({ id: z.string(), query: z.string(), at: iso, unlock })).optional(),
     social: z.object({ handle: z.string(), posts: z.array(z.object({ id: z.string(), personId: z.string(), src: z.string().optional(), caption: z.string(), at: iso, place: z.string().optional(), likes: z.number().min(0), comments: z.array(z.object({ from: z.string(), text: z.string() })), unlock })) }).optional(),
     feed: z.object({ tag: z.string(), place: z.string(), total: z.number().min(0), posts: z.array(z.object({ name: z.string(), handle: z.string().startsWith('@'), at: iso, text: z.string(), likes: z.number().min(0), reposts: z.number().min(0), quote: z.object({ name: z.string(), handle: z.string().startsWith('@'), text: z.string() }).optional() })) }).optional(),
   }),
@@ -66,6 +67,7 @@ function itemIdList(c: CaseFile): ItemId[] {
     ...p.calendar.map((x) => x.id),
     ...(p.fitness ?? []).map((x) => x.id),
     ...(p.videos ?? []).map((x) => x.id),
+    ...(p.searches ?? []).map((x) => x.id),
     ...(p.social?.posts ?? []).map((x) => x.id),
   ];
 }
@@ -136,7 +138,7 @@ export function validateCase(c: CaseFile): string[] {
     if (u?.afterChatNode && !nodeIds.has(u.afterChatNode)) errors.push(`${owner}: unlock chat node "${u.afterChatNode}" does not exist`);
   };
   const p = c.phone;
-  [...c.people, ...p.threads.flatMap((t) => t.messages), ...p.photos, ...p.calls, ...p.bank.txns, ...p.mail, ...p.calendar, ...(p.fitness ?? []), ...(p.videos ?? []), ...(p.social?.posts ?? []), ...c.puzzles]
+  [...c.people, ...p.threads.flatMap((t) => t.messages), ...p.photos, ...p.calls, ...p.bank.txns, ...p.mail, ...p.calendar, ...(p.fitness ?? []), ...(p.videos ?? []), ...(p.searches ?? []), ...(p.social?.posts ?? []), ...c.puzzles]
     .forEach((x) => checkUnlock(`Item ${x.id}`, x.unlock));
 
   // Puzzles

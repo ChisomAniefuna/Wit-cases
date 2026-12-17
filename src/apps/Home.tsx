@@ -5,6 +5,7 @@ import { FITNESS_APP } from './Fitness';
 import { VIDEO_APP } from './Videos';
 import { SOCIAL_APP } from './Social';
 import { FEED_APP } from './Feed';
+import { SEARCH_APP } from './Search';
 import type { AppId } from './types';
 import { t, type UiKey } from '../i18n';
 
@@ -31,6 +32,7 @@ export function phoneApps(c: CaseFile): GridApp[] {
     { id: 'circle', label: 'app.circle' },
   ];
   const out: GridApp[] = base.map((a) => ({ id: a.id, label: t(a.label) }));
+  if (c.phone.searches?.length) out.push({ id: 'search', label: SEARCH_APP });
   if (c.phone.fitness?.length) out.push({ id: 'fitness', label: FITNESS_APP });
   if (c.phone.videos?.length) out.push({ id: 'videos', label: VIDEO_APP });
   if (c.phone.social?.posts.length) out.push({ id: 'social', label: SOCIAL_APP });

@@ -25,6 +25,7 @@ export function caseStrings(c: CaseFile): CaseText {
   for (const e of c.phone.calendar) { put(`cal.${e.id}.title`, e.title); put(`cal.${e.id}.place`, e.place); }
   for (const w of c.phone.fitness ?? []) { put(`fit.${w.id}.kind`, w.kind); put(`fit.${w.id}.place`, w.place); put(`fit.${w.id}.note`, w.note); }
   for (const v of c.phone.videos ?? []) put(`vid.${v.id}.title`, v.title);
+  for (const s of c.phone.searches ?? []) put(`search.${s.id}.query`, s.query);
   for (const x of c.phone.social?.posts ?? []) {
     put(`post.${x.id}.caption`, x.caption);
     put(`post.${x.id}.place`, x.place);
@@ -67,6 +68,7 @@ export function localizeCase(c: CaseFile, text: CaseText | undefined, lang: Lang
       mail: c.phone.mail.map((m) => ({ ...m, subject: tr(`mail.${m.id}.subject`, m.subject), body: tr(`mail.${m.id}.body`, m.body) })),
       calendar: c.phone.calendar.map((e) => ({ ...e, title: tr(`cal.${e.id}.title`, e.title), place: opt(`cal.${e.id}.place`, e.place) })),
       ...(c.phone.fitness ? { fitness: c.phone.fitness.map((w) => ({ ...w, kind: tr(`fit.${w.id}.kind`, w.kind), place: tr(`fit.${w.id}.place`, w.place), note: opt(`fit.${w.id}.note`, w.note) })) } : {}),
+      ...(c.phone.searches ? { searches: c.phone.searches.map((s) => ({ ...s, query: tr(`search.${s.id}.query`, s.query) })) } : {}),
       ...(c.phone.videos ? { videos: c.phone.videos.map((v) => ({ ...v, title: tr(`vid.${v.id}.title`, v.title) })) } : {}),
       ...(c.phone.social ? { social: { ...c.phone.social, posts: c.phone.social.posts.map((x) => ({
         ...x,

@@ -181,6 +181,16 @@ export const case4: CaseFile = {
       { id: 'wo-cr-0104', personId: 'per-craig', kind: 'Outdoor walk', start: '2027-01-04T21:12:00', durationMin: 52, distanceKm: 2.3, place: 'Front Street West, Wellesley Tower garage' },
     ],
 
+    searches: [
+      { id: 'srch-mb-1215', query: 'hand crush injury recovery time', at: '2026-12-15T23:48:00' },
+      { id: 'srch-mb-1220', query: 'report workplace safety violation ontario anonymous', at: '2026-12-20T22:14:00' },
+      { id: 'srch-mb-1222', query: 'Ironbridge Test Systems service records request', at: '2026-12-22T09:05:00' },
+      { id: 'srch-mb-1228', query: 'can my employer fire me for reporting a safety problem ontario', at: '2026-12-28T23:31:00' },
+      { id: 'srch-mb-1229', query: 'how to email a board chair confidentially', at: '2026-12-29T21:40:00' },
+      { id: 'srch-mb-0103', query: 'easy pizza dough recipe for kids', at: '2027-01-03T16:20:00' },
+      { id: 'srch-mb-0104a', query: 'what to say if your boss asks if you reported him', at: '2027-01-04T18:02:00' },
+      { id: 'srch-mb-0104b', query: 'toronto montreal score tonight', at: '2027-01-04T21:36:00' },
+    ],
     videos: [
       { id: 'vid-banff', title: 'Banff in winter: 10 things to do with kids', channel: 'Rocky Road Travel', at: '2026-11-01T21:00:00', watchedPct: 100 },
       { id: 'vid-rights', title: 'Reporting a safety problem at work: your rights in Ontario', channel: 'Workplace Law Simplified', at: '2026-12-29T23:05:00', watchedPct: 100 },

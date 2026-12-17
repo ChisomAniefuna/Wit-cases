@@ -1,6 +1,6 @@
 import type { CaseFile, ItemId } from '../cases/types';
 
-export type AppId = 'witness' | 'messages' | 'photos' | 'phone' | 'bank' | 'mail' | 'calendar' | 'circle' | 'fitness' | 'videos' | 'social' | 'feed' | 'notes';
+export type AppId = 'witness' | 'messages' | 'photos' | 'phone' | 'bank' | 'mail' | 'calendar' | 'circle' | 'fitness' | 'videos' | 'social' | 'feed' | 'search' | 'notes';
 
 export interface AppProps {
   c: CaseFile;

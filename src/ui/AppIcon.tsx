@@ -3,11 +3,11 @@ import type { ReactNode } from 'react';
 /**
  * Home-screen icons drawn as whole tiles, the way a real phone shows them: a coloured
  * square with a solid white symbol. The bank is fictional; the social, video and fitness apps
- * are real apps (Instagram, YouTube, X, Strava), drawn simply in their familiar colours.
+ * are real apps (Google, Instagram, YouTube, X, Strava), drawn simply in their familiar colours.
  */
 export type IconName =
   | 'messages' | 'phone' | 'mail' | 'photos' | 'calendar' | 'bank' | 'circle'
-  | 'fitness' | 'videos' | 'social' | 'feed' | 'witness' | 'notes' | 'live' | 'scan';
+  | 'fitness' | 'videos' | 'social' | 'feed' | 'search' | 'witness' | 'notes' | 'live' | 'scan';
 
 interface Props {
   name: IconName;
@@ -126,6 +126,15 @@ function draw({ name, weekday = '', day = 1, monogram = '' }: Props): ReactNode 
           <circle cx="30" cy="30" r="7.6" fill="none" stroke="#fff" strokeWidth="3.4" />
           <circle cx="39" cy="21" r="2.1" fill="#fff" />
         </>
+      );
+    case 'search':
+      return (
+        <Tile id="srch" from="#ffffff" to="#ffffff">
+          <path d="M42.3 30.5c0-.9-.1-1.8-.2-2.6H30v4.9h6.9a6 6 0 0 1-2.6 3.9v3.2h4.2c2.4-2.3 3.8-5.6 3.8-9.4z" fill="#4285f4" />
+          <path d="M30 43c3.5 0 6.4-1.2 8.5-3.1l-4.2-3.2c-1.2.8-2.6 1.3-4.3 1.3-3.3 0-6.1-2.2-7.1-5.2h-4.3v3.3A12.9 12.9 0 0 0 30 43z" fill="#34a853" />
+          <path d="M22.9 32.8a7.7 7.7 0 0 1 0-5V24.5h-4.3a12.9 12.9 0 0 0 0 11.6z" fill="#fbbc05" />
+          <path d="M30 22.1c1.9 0 3.6.6 4.9 1.9l3.7-3.7A12.4 12.4 0 0 0 30 17a12.9 12.9 0 0 0-11.4 7.5l4.3 3.3c1-3 3.8-5.7 7.1-5.7z" fill="#ea4335" />
+        </Tile>
       );
     case 'feed':
       return (

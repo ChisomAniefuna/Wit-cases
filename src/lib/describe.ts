@@ -27,6 +27,8 @@ export function describeItem(c: CaseFile, id: ItemId): string {
   if (ev) return t('desc.calendar', { title: ev.title, when: formatDateTime(ev.start, c) });
   const w = p.fitness?.find((x) => x.id === id);
   if (w) return t('desc.workout', { name: name(w.personId), kind: w.kind, when: formatDateTime(w.start, c), place: w.place });
+  const srch = p.searches?.find((x) => x.id === id);
+  if (srch) return t('desc.search', { text: srch.query, when: formatDateTime(srch.at, c) });
   const v = p.videos?.find((x) => x.id === id);
   if (v) return t('desc.video', { title: v.title, when: formatDateTime(v.at, c) });
   const post = p.social?.posts.find((x) => x.id === id);

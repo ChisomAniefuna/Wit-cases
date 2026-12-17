@@ -171,6 +171,18 @@ export const case5: CaseFile = {
       { id: 'cal-zainab', title: 'Pick Zainab up from the airport', start: '2027-01-11T16:00:00', end: '2027-01-11T17:00:00', place: 'Lagos airport' },
     ],
 
+    searches: [
+      { id: 'srch-te-2403', query: 'how to cash out crypto to naira safely', at: '2024-03-13T23:10:00' },
+      { id: 'srch-te-2404', query: 'how to tell a friend not to invest everything in crypto', at: '2024-04-20T22:45:00' },
+      { id: 'srch-te-2610', query: 'Ibeju-Lekki land prices near new airport road', at: '2026-10-12T20:30:00' },
+      { id: 'srch-te-2611', query: 'adult swimming lessons Lekki', at: '2026-11-03T07:15:00' },
+      { id: 'srch-te-0107a', query: 'Palmgrove Layout Ibeju-Lekki', at: '2027-01-07T15:42:00' },
+      { id: 'srch-te-0107b', query: 'how to verify land title in Lagos', at: '2027-01-07T16:05:00' },
+      { id: 'srch-te-0109a', query: 'kidney failure dialysis life expectancy', at: '2027-01-09T18:24:00' },
+      { id: 'srch-te-0109b', query: 'kidney transplant India cost in naira', at: '2027-01-09T18:31:00' },
+      { id: 'srch-te-0109c', query: 'how to forgive a friend who stole from you', at: '2027-01-09T20:58:00' },
+      { id: 'srch-te-0109d', query: 'deed of gift to forgive a debt Nigeria', at: '2027-01-09T21:24:00' },
+    ],
     videos: [
       { id: 'vid-kola', title: 'Is KOLA going to the moon? What nobody is telling you', channel: 'Crypto Baba', at: '2024-02-20T23:10:00', watchedPct: 100 },
       { id: 'vid-swim', title: 'Adult swimming for beginners, lesson 1', channel: 'Swim Lagos', at: '2026-12-02T21:00:00', watchedPct: 12 },
