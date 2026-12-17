@@ -3,3 +3,8 @@ dist
 .superpowers
 .env*
 !.env.example
+
+# Agent skills installed locally (not part of the game)
+.agents/
+.claude/skills/
+skills-lock.json
